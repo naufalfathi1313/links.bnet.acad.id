@@ -95,3 +95,23 @@ form[hidden] { display: none; }
 .pengantar ul { list-style: none; display: grid; gap: 10px; margin: 4px 0 18px; }
 .pengantar li { position: relative; padding: 12px 14px 12px 44px; background: var(--krem); border-radius: 12px; font-weight: 600; color: var(--navy); }
 .pengantar li::before { content: "✓"; position: absolute; left: 14px; top: 11px; width: 20px; height: 20px; border-radius: 50%; background: var(--kuning); color: var(--navy); font-size: 12px; display: grid; place-items: center; }
+
+/* Judul form, section, isian tambahan */
+.form-kepala { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1.5px solid var(--garis); }
+.form-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--merah); }
+.form-kepala h2 { font-size: 26px; line-height: 1.15; color: var(--navy); margin-top: 6px; }
+.form-kepala .form-sub { font-weight: 700; color: var(--merah); margin-top: 4px; }
+.form-kepala p:last-child { margin-top: 10px; color: var(--abu); font-size: 15px; }
+.bagian { display: flex; align-items: center; gap: 10px; margin: 28px 0 14px; }
+.bagian:first-child { margin-top: 0; }
+.bagian-no { flex: none; font-size: 12px; font-weight: 700; color: #fff; background: var(--navy); border-radius: 999px; padding: 3px 10px; }
+.bagian h3 { font-size: 18px; color: var(--navy); }
+.isian > .judul { display: block; font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+.isi-lainnya { margin-top: 8px; }
+.per-pilihan { display: grid; gap: 8px; }
+.baris-angka { display: flex; align-items: center; gap: 10px; background: var(--krem); border-radius: 12px; padding: 6px 6px 6px 14px; font-weight: 600; color: var(--navy); }
+.baris-angka span { flex: 1; }
+.baris-angka input { width: 110px !important; background: #fff !important; }
+.catatan-akhir { font-size: 13px; color: var(--abu); margin: 4px 0 12px; }
+.sukses-penutup { font-weight: 700; color: var(--navy) !important; }
+select:disabled { opacity: .6; }

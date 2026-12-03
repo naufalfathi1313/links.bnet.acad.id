@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#0A2647">
 <link rel="icon" type="image/png" href="../logo-bnet-academy.png">
 <link rel="stylesheet" href="form.css">
+<script src="form-sekolah.js"></script>
 <script>
 /* =====================================================================
    BAGIAN YANG BOLEH DIUBAH  ✏️
-   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak, tetap (tidak tampil, isi "nilai")
-   "wajib: true" = harus diisi. Judul kolom di Sheet = "label".
+   Halaman ini hanya mengatur judul & penjelasan. Pertanyaan form: form/form-sekolah.js
    ===================================================================== */
 window.FORM = {
-  id: "pendaftaran-sekolah",   // tab di Sheet (sama untuk Sekolah Partner & Kelas Industri)
+  ...window.FORM_SEKOLAH,   // pertanyaan form ada di form/form-sekolah.js (dipakai bersama)
   label: "BNET Academy · Karawang",
   judul: "Daftar Jadi",
   judulMiring: "Sekolah Partner.",
@@ -36,24 +36,7 @@ window.FORM = {
     ],
     tombol: "Daftar Sekarang",
   },
-  terimaKasih: "Data sekolah sudah kami terima. Tim BNET Academy akan segera menghubungi lewat WhatsApp.",
-  isian: [
-    // ---- Pertanyaan dasar: SAMA di form Sekolah Partner & Kelas Industri ----
-    { nama: "program", label: "Program", tipe: "tetap", nilai: "Sekolah Partner" },   // pembeda, tidak tampil di form
-    { nama: "sekolah", label: "Nama Sekolah", tipe: "teks", wajib: true, contoh: "SMKN 1 Karawang" },
-    { nama: "npsn", label: "NPSN", tipe: "teks", contoh: "Boleh dikosongkan" },
-    { nama: "kota", label: "Kota / Kabupaten", tipe: "teks", wajib: true, contoh: "Karawang" },
-    { nama: "pic", label: "Nama PIC", tipe: "teks", wajib: true, contoh: "Nama lengkap" },
-    { nama: "jabatan", label: "Jabatan PIC", tipe: "dropdown", wajib: true, opsi: ["Kepala Sekolah", "Wakasek Humas / Hubin", "Kaprodi / Kajur", "Guru", "Lainnya"] },
-    { nama: "wa", label: "No. WhatsApp PIC", tipe: "wa", wajib: true, contoh: "08xxxxxxxxxx" },
-    { nama: "email", label: "Email", tipe: "email", contoh: "nama@sekolah.sch.id" },
-    { nama: "jurusan", label: "Jurusan yang ada di sekolah", tipe: "pilih-banyak", wajib: true, opsi: ["TKJ / TJKT", "RPL / PPLG", "TJAT", "Lainnya"] },
-    // ---- Pertanyaan khusus Sekolah Partner ----
-    { nama: "siswa", label: "Jumlah siswa TJKT (semua angkatan)", tipe: "angka", wajib: true, contoh: "250" },
-    { nama: "guru", label: "Jumlah guru produktif TJKT", tipe: "angka", contoh: "6" },
-    { nama: "layanan", label: "Layanan yang paling dibutuhkan", tipe: "pilih-banyak", opsi: ["Sinkronisasi kurikulum", "Upskilling & sertifikasi guru", "Akses LMS, modul, asesmen", "Certificate badge siswa", "Guru tamu industri", "Skill passport", "Penempatan PKL"] },
-    { nama: "pesan", label: "Pesan atau catatan", tipe: "paragraf", contoh: "Ceritakan singkat kebutuhan sekolah" },
-  ],
+  pilihAwal: { program: ["BNET Academy School Partner"] },   // program yang otomatis tercentang di halaman ini
 };
 /* ======================= SELESAI BAGIAN EDIT ======================= */
 </script>
@@ -88,7 +71,6 @@ window.FORM = {
   </section>
   <footer>© 2026 BNET Academy</footer>
 </main>
-<script>document.getElementById('terimaKasih').textContent = window.FORM.terimaKasih;</script>
 <script src="form.js"></script>
 </body>
 </html>

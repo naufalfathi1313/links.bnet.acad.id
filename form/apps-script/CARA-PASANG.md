@@ -1,6 +1,6 @@
 # Cara pasang penyimpan form ke Google Sheets (±10 menit, sekali saja)
 
-1. Buat Google Sheet baru, misalnya **"Form BNET Academy"**.
+1. Buat Google Sheet baru dengan nama **"Leads Links BNET Academy"**.
 2. Di Sheet: **Extensions → Apps Script**. Hapus isi `Code.gs`, tempel isi file `Code.gs` dari folder ini, **Save**.
 3. Klik **Deploy → New deployment** → ikon gear → **Web app**.
    - Execute as: **Me**
