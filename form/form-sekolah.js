@@ -2,7 +2,7 @@
    FORM PENDAFTARAN SEKOLAH ✏️
    Dipakai bersama oleh halaman Sekolah Partner & Kelas Industri.
    Ubah pertanyaan di sini sekali, dua halaman ikut berubah.
-   Sumber: dokumen "BNET Academy School Partnership Registration" (22 field, 6 section). Bagian 04 Existing Industry Partnership dihapus atas permintaan Bu Zulfah (3 Des 2026).
+   Sumber: dokumen "BNET Academy School Partnership Registration" (22 field, 6 section).
    ===================================================================== */
 window.FORM_SEKOLAH = {
   id: "pendaftaran-sekolah",          // cadangan; nama tab asli diatur di tiap halaman (sekolah-partner.html / kelas-industri.html)
@@ -45,12 +45,17 @@ window.FORM_SEKOLAH = {
     { nama: "siswa_jurusan", label: "Jumlah total siswa aktif pada jurusan yang akan dikerjasamakan", tipe: "angka-per-pilihan", dari: "jurusan" },
     { nama: "guru_jurusan", label: "Jumlah guru produktif pada jurusan yang akan dikerjasamakan", tipe: "angka-per-pilihan", dari: "jurusan" },
 
-    { tipe: "bagian", no: "04", judul: "School Development Needs" },
+    { tipe: "bagian", no: "04", judul: "Existing Industry Partnership" },
+    { nama: "punya_mitra", label: "Apakah sekolah sudah memiliki mitra industri?", tipe: "pilih-satu", opsi: ["Ya", "Tidak"] },
+    { nama: "mitra", label: "Nama mitra industri saat ini", tipe: "teks", jika: { nama: "punya_mitra", nilai: "Ya" } },
+    { nama: "program_mitra", label: "Program yang sudah berjalan bersama mitra industri saat ini", tipe: "paragraf", jika: { nama: "punya_mitra", nilai: "Ya" } },
+
+    { tipe: "bagian", no: "05", judul: "School Development Needs" },
     { nama: "kebutuhan", label: "Apa saja kebutuhan pengembangan sekolah Anda saat ini?", tipe: "pilih-banyak", lainnya: true,
       opsi: ["Pengembangan kompetensi guru", "Pengembangan kompetensi siswa", "Penyelarasan kurikulum dengan industri", "Sertifikasi kompetensi",
              "Pengembangan fasilitas pembelajaran", "Pengembangan Teaching Factory dan unit produksi", "Pengembangan program PKL dan penempatan lulusan"] },
 
-    { tipe: "bagian", no: "05", judul: "Partnership Plan & Referral" },
+    { tipe: "bagian", no: "06", judul: "Partnership Plan & Referral" },
     { nama: "mulai", label: "Kapan sekolah berencana memulai kerja sama dengan BNET Academy?", tipe: "pilih-satu",
       opsi: ["Semester Genap TA 2026/2027", "Semester Ganjil TA 2027/2028", "Semester Genap TA 2027/2028", "Belum menentukan"] },
     { nama: "sumber", label: "Dari mana Anda mengetahui BNET Academy?", tipe: "pilih-satu", lainnya: true,
