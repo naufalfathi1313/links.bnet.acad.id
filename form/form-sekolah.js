@@ -47,8 +47,9 @@ window.FORM_SEKOLAH = {
 
     { tipe: "bagian", no: "04", judul: "Existing Industry Partnership" },
     { nama: "punya_mitra", label: "Apakah sekolah sudah memiliki mitra industri?", tipe: "pilih-satu", opsi: ["Ya", "Tidak"] },
-    { nama: "mitra", label: "Nama mitra industri saat ini", tipe: "teks", jika: { nama: "punya_mitra", nilai: "Ya" } },
-    { nama: "program_mitra", label: "Program yang sudah berjalan bersama mitra industri saat ini", tipe: "paragraf", jika: { nama: "punya_mitra", nilai: "Ya" } },
+    // 17 & 18 selalu tampil (permintaan Bu Zulfah), tidak wajib diisi kalau jawaban 16 "Tidak"
+    { nama: "mitra", label: "Nama mitra industri saat ini", tipe: "teks", bantuan: "Isi kalau jawaban di atas Ya." },
+    { nama: "program_mitra", label: "Program yang sudah berjalan bersama mitra industri saat ini", tipe: "paragraf", bantuan: "Isi kalau jawaban di atas Ya." },
 
     { tipe: "bagian", no: "05", judul: "School Development Needs" },
     { nama: "kebutuhan", label: "Apa saja kebutuhan pengembangan sekolah Anda saat ini?", tipe: "pilih-banyak", lainnya: true,
