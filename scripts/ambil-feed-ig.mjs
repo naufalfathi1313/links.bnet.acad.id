@@ -4,7 +4,7 @@
 import { writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 
 const TOKEN = process.env.IG_TOKEN;
-const JUMLAH = 6;
+const JUMLAH = 8;
 if (!TOKEN) throw new Error('IG_TOKEN belum diisi di GitHub Secrets');
 
 const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
