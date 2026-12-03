@@ -9,7 +9,7 @@ Buka `index.html`, cari blok **`BAGIAN YANG BOLEH DIUBAH`** di atas:
 - `judul`, `tagline`: teks di bawah logo
 - `video`: ganti file `video.mp4` + `video-poster.jpg` (MP4 H.264, kompres ±2–3 MB)
 - `links`: tambah/hapus/urutkan tombol. Ikon tersedia: `wa`, `web`, `ig`, `linkedin`, `komunitas`, `sekolah`, `kelas`, `tutor`
-- `utama: true`: tombol jadi kuning (tombol utama)
+- `utama: true`: tombol jadi oranye (tombol utama)
 - Rasio video: ganti `--rasio-video` di CSS (`4 / 5`, `9 / 16`, atau `16 / 9`)
 
 Gaya (warna, font Plus Jakarta Sans + Fraunces, tombol pill) disamakan dengan website BNET Academy yang sedang dikembangkan. Warna ada di `:root`. Gambar pratinjau share: `og-image.jpg` (1200x630).

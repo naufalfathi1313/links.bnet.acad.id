@@ -60,7 +60,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 
 .kirim {
   width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px; font: inherit; font-weight: 700; font-size: 17px;
-  background: var(--kuning); color: var(--navy); border: 0; border-radius: 999px; padding: 16px; cursor: pointer; margin-top: 6px;
+  background: #CB3C10; color: #FFFFFF; border: 0; border-radius: 999px; padding: 16px; cursor: pointer; margin-top: 6px;
   transition: transform .4s var(--ease), filter .2s;
 }
 .kirim:hover { transform: translateY(-2px); filter: brightness(1.05); }
@@ -76,7 +76,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 @keyframes gambar { to { stroke-dashoffset: 0; } }
 .terkirim h2 { font-weight: 700; font-size: 30px; color: var(--navy); margin-top: 14px; }
 .terkirim p { color: var(--abu); margin-top: 8px; }
-.terkirim a { display: inline-block; margin-top: 20px; text-decoration: none; font-weight: 700; color: var(--navy); background: var(--kuning); padding: 12px 22px; border-radius: 999px; }
+.terkirim a { display: inline-block; margin-top: 20px; text-decoration: none; font-weight: 700; color: #FFFFFF; background: #CB3C10; padding: 12px 22px; border-radius: 999px; }
 .sukses form { display: none; }
 .sukses .terkirim { display: block; }
 

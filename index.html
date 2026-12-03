@@ -31,7 +31,7 @@ const DATA = {
   tagline: "Jadi sekolah partner, buka kelas industri, atau gabung jadi Tutor Expert. Semua mulai dari sini.",
   video:   { file: "video.mp4", poster: "video-poster.jpg" },   // video di paling atas
 
-  // Urutan di sini = urutan tombol (urutan dari Bu Zulfah). "utama: true" = tombol kuning.
+  // Urutan di sini = urutan tombol (urutan dari Bu Zulfah). "utama: true" = tombol oranye.
   links: [
     { label: "Daftar Jadi Sekolah Partner", ikon: "sekolah", utama: true, url: "form/sekolah-partner" },
     { label: "Buka Kelas Industri di Sekolah", ikon: "kelas",   url: "form/kelas-industri" },
@@ -71,7 +71,7 @@ const DATA = {
     --ease: cubic-bezier(.22, 1, .36, 1);
   }
   /* Tema warna (dipilih lewat DATA.tema) */
-  :root, [data-tema="biru"] { --latar: var(--navy); --label: var(--kuning); --utama-bg: var(--kuning); --utama-teks: var(--navy); }
+  :root, [data-tema="biru"] { --latar: var(--navy); --label: var(--kuning); --utama-bg: #CB3C10; --utama-teks: #FFFFFF; }
   [data-tema="oranye"] { --latar: #D63E0F; --label: #FFFFFF; --utama-bg: var(--navy); --utama-teks: #FFFFFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Uncut Sans", system-ui, sans-serif; background: var(--latar); color: var(--tinta); line-height: 1.55; }
@@ -88,7 +88,7 @@ const DATA = {
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bar img { width: 110px; height: auto; display: block; }
   .suara {
-    border: 0; background: var(--kuning); color: var(--navy); font: 700 13px "Uncut Sans", sans-serif;
+    border: 0; background: #CB3C10; color: #FFFFFF; font: 700 13px "Uncut Sans", sans-serif;
     padding: 10px 16px; border-radius: 999px; cursor: pointer;
   }
   .teks { position: relative; z-index: 2; padding: 24px 16px 8px; }
