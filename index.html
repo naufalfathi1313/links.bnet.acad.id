@@ -31,14 +31,15 @@ const DATA = {
   tagline: "Kelas industri, lab praktik, dan sertifikasi untuk SMK. Pilih yang kamu butuhkan di bawah.",
   video:   { file: "video.mp4", poster: "video-poster.jpg" },   // video di paling atas
 
-  // Urutan di sini = urutan tombol. "utama: true" = tombol kuning.
+  // Urutan di sini = urutan tombol (urutan dari Bu Zulfah). "utama: true" = tombol kuning.
   links: [
-    { label: "Konsultasi Gratis via WhatsApp", ikon: "wa", utama: true,
-      wa: { nomor: "62[ISI-NOMOR]", pesan: "Halo BNET Academy, saya mau konsultasi gratis soal kelas." } },
-    { label: "Website BNET Academy", ikon: "web",       url: "https://acad.bnet.id" },
-    { label: "Instagram @bnet.academy", ikon: "ig",     url: "https://www.instagram.com/bnet.academy/" },
-    { label: "LinkedIn BNET Academy", ikon: "linkedin", url: "https://www.linkedin.com/company/[ISI]" },
-    { label: "Gabung Komunitas", ikon: "komunitas",     url: "https://[ISI-LINK-KOMUNITAS]" },
+    { label: "Daftar Jadi Sekolah Partner", ikon: "sekolah", utama: true, url: "https://forms.gle/[ISI]" },
+    { label: "Buka Kelas Industri di Sekolah", ikon: "kelas",   url: "https://forms.gle/[ISI]" },
+    { label: "Daftar Jadi Tutor Expert!", ikon: "tutor",        url: "https://forms.gle/[ISI]" },
+    { label: "Website BNET Academy", ikon: "web",               url: "https://acad.bnet.id" },
+    { label: "Gabung Komunitas Sinergi BNET Academy dan SMK", ikon: "komunitas", url: "https://[ISI-LINK-GRUP-SINERGI]" },
+    { label: "Konsultasi Kerjasama Kemitraan Sekolah", ikon: "wa",
+      wa: { nomor: "62[ISI-NOMOR]", pesan: "Halo BNET Academy, saya mau konsultasi kerjasama kemitraan sekolah." } },
   ],
 
   feedJudul: "Postingan terbaru",
@@ -64,7 +65,7 @@ const DATA = {
     --krem: #F7F4EC;
     --tinta: #0B1220;
     --abu: #5B6474;
-    --rasio-video: 4 / 5;   /* ganti ke 9 / 16 kalau video portrait penuh, 16 / 9 kalau landscape */
+    --rasio-video: 9 / 16;   /* ganti ke 9 / 16 kalau video portrait penuh, 16 / 9 kalau landscape */
     --ease: cubic-bezier(.22, 1, .36, 1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,7 +78,7 @@ const DATA = {
   .video video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .video::after {   /* gradasi gelap supaya teks terbaca */
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(8,22,44,.55) 0%, rgba(8,22,44,0) 28%, rgba(8,22,44,0) 55%, var(--navy) 100%);
+    background: linear-gradient(to bottom, rgba(8,22,44,.55) 0%, rgba(8,22,44,0) 18%);
   }
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bar img { width: 110px; height: auto; display: block; }
@@ -85,7 +86,7 @@ const DATA = {
     border: 0; background: var(--kuning); color: var(--navy); font: 700 13px "Jakarta", sans-serif;
     padding: 10px 16px; border-radius: 999px; cursor: pointer;
   }
-  .teks { position: relative; z-index: 2; margin-top: -96px; padding: 0 16px 8px; }
+  .teks { position: relative; z-index: 2; padding: 24px 16px 8px; }
   .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
   h1 { font-family: "Fraunces", Georgia, serif; font-weight: 360; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
   h1 em { display: block; font-style: italic; color: var(--kuning); padding-left: 36px; }
@@ -168,6 +169,9 @@ const IKON = {
   web: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   ig: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
   linkedin: '<svg class="ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>',
+  sekolah: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>',
+  kelas: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  tutor: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
   komunitas: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a5 5 0 0 1 5 5"/></svg>',
 };
 const PANAH = '<b class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>';
