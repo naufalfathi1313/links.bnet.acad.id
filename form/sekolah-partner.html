@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNET Academy</title>
+<meta name="theme-color" content="#0A2647">
+<link rel="icon" type="image/png" href="../logo-bnet-academy.png">
+<link rel="stylesheet" href="form.css">
+<script>
+/* =====================================================================
+   BAGIAN YANG BOLEH DIUBAH  ✏️
+   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak
+   "wajib: true" = harus diisi. Judul kolom di Sheet = "label".
+   ===================================================================== */
+window.FORM = {
+  id: "sekolah-partner",
+  label: "BNET Academy · Karawang",
+  judul: "Daftar Jadi",
+  judulMiring: "Sekolah Partner.",
+  deskripsi: "Isi data sekolah Bapak/Ibu. Tim BNET Academy akan menghubungi lewat WhatsApp dalam 1–3 hari kerja.",
+  terimaKasih: "Data sekolah sudah kami terima. Tim BNET Academy akan segera menghubungi lewat WhatsApp.",
+  isian: [
+    { nama: "sekolah", label: "Nama Sekolah", tipe: "teks", wajib: true, contoh: "SMKN 1 Karawang" },
+    { nama: "npsn", label: "NPSN", tipe: "teks", contoh: "Boleh dikosongkan" },
+    { nama: "kota", label: "Kota / Kabupaten", tipe: "teks", wajib: true, contoh: "Karawang" },
+    { nama: "pic", label: "Nama PIC", tipe: "teks", wajib: true, contoh: "Nama lengkap" },
+    { nama: "jabatan", label: "Jabatan PIC", tipe: "dropdown", wajib: true, opsi: ["Kepala Sekolah", "Wakasek Humas / Hubin", "Kaprodi / Kajur", "Guru", "Lainnya"] },
+    { nama: "wa", label: "No. WhatsApp PIC", tipe: "wa", wajib: true, contoh: "08xxxxxxxxxx" },
+    { nama: "email", label: "Email", tipe: "email", contoh: "nama@sekolah.sch.id" },
+    { nama: "jurusan", label: "Jurusan yang ada di sekolah", tipe: "pilih-banyak", wajib: true, opsi: ["TKJ / TJKT", "RPL / PPLG", "TJAT", "Lainnya"] },
+    { nama: "pesan", label: "Pesan atau kebutuhan sekolah", tipe: "paragraf", contoh: "Ceritakan singkat kebutuhan sekolah" },
+  ],
+};
+/* ======================= SELESAI BAGIAN EDIT ======================= */
+</script>
+</head>
+<body>
+<main class="wrap">
+  <header class="kepala">
+    <div class="atas">
+      <a href="../"><img src="../logo-bnet-academy-light.png" alt="BNET Academy" width="360" height="132"></a>
+      <a class="kembali" href="../">← Kembali</a>
+    </div>
+    <p class="label" id="label"></p>
+    <h1><span id="judul"></span><em id="judulMiring"></em></h1>
+    <p class="deskripsi" id="deskripsi"></p>
+  </header>
+
+  <section class="kartu">
+    <form id="form" novalidate>
+      <div id="isian"></div>
+      <input class="madu" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="kirim" id="kirim" type="submit">Kirim</button>
+      <p class="gagal" id="gagal" role="alert">Maaf, data gagal terkirim. Cek koneksi internet lalu coba lagi.</p>
+    </form>
+    <div class="terkirim" role="status">
+      <svg viewBox="0 0 84 84" fill="none" stroke="#0A2647" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="42" cy="42" r="38" fill="#FDD700"/><path d="M26 43l11 11 21-23"/></svg>
+      <h2>Terkirim!</h2>
+      <p id="terimaKasih"></p>
+      <a href="../">Kembali ke halaman utama</a>
+    </div>
+  </section>
+  <footer>© 2026 BNET Academy</footer>
+</main>
+<script>document.getElementById('terimaKasih').textContent = window.FORM.terimaKasih;</script>
+<script src="form.js"></script>
+</body>
+</html>

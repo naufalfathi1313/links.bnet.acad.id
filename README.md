@@ -28,6 +28,9 @@ Setup sekali:
 
 Kalau feed gagal dimuat, bagian feed otomatis disembunyikan (tombol link tetap jalan).
 
+## Form pendaftaran (simpan ke Google Sheets)
+Halaman: `form/sekolah-partner`, `form/kelas-industri`, `form/tutor-expert`. Ubah pertanyaan di blok `window.FORM` tiap halaman. Pasang penyimpan Sheets: `form/apps-script/CARA-PASANG.md`.
+
 ## Hitung klik
 Daftar gratis di umami.is, lalu buka komentar script Umami di `<head>` dan isi ID-nya. Setiap tombol sudah diberi nama event.
 

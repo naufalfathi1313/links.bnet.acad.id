@@ -33,9 +33,9 @@ const DATA = {
 
   // Urutan di sini = urutan tombol (urutan dari Bu Zulfah). "utama: true" = tombol kuning.
   links: [
-    { label: "Daftar Jadi Sekolah Partner", ikon: "sekolah", utama: true, url: "https://forms.gle/[ISI]" },
-    { label: "Buka Kelas Industri di Sekolah", ikon: "kelas",   url: "https://forms.gle/[ISI]" },
-    { label: "Daftar Jadi Tutor Expert!", ikon: "tutor",        url: "https://forms.gle/[ISI]" },
+    { label: "Daftar Jadi Sekolah Partner", ikon: "sekolah", utama: true, url: "form/sekolah-partner" },
+    { label: "Buka Kelas Industri di Sekolah", ikon: "kelas",   url: "form/kelas-industri" },
+    { label: "Daftar Jadi Tutor Expert!", ikon: "tutor",        url: "form/tutor-expert" },
     { label: "Website BNET Academy", ikon: "web",               url: "https://acad.bnet.id" },
     { label: "Gabung Komunitas Sinergi BNET Academy dan SMK", ikon: "komunitas", url: "https://[ISI-LINK-GRUP-SINERGI]" },
     { label: "Konsultasi Kerjasama Kemitraan Sekolah", ikon: "wa",
@@ -202,8 +202,7 @@ for (const l of DATA.links) {
   const a = document.createElement('a');
   a.className = 'btn' + (l.utama ? ' utama' : '');
   a.href = l.wa ? 'https://wa.me/' + l.wa.nomor.replace(/\D/g, '') + '?text=' + encodeURIComponent(l.wa.pesan) : l.url;
-  a.target = '_blank';
-  a.rel = 'noopener';
+  if (/^https?:/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
   a.dataset.umamiEvent = l.label;           // dihitung otomatis oleh Umami
   a.innerHTML = (IKON[l.ikon] || '') + '<span></span>' + PANAH;
   a.querySelector('span').textContent = l.label;
