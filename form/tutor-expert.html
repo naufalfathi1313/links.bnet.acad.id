@@ -16,9 +16,18 @@
 window.FORM = {
   id: "tutor-expert",
   label: "BNET Academy · Karawang",
-  judul: "Daftar Jadi",
-  judulMiring: "Tutor Expert!",
-  deskripsi: "Punya pengalaman di dunia jaringan, fiber optik, atau keamanan siber? Bagikan ilmunya ke siswa dan guru SMK bareng BNET Academy.",
+  judul: "Jadi Tutor Expert,",
+  judulMiring: "Bagikan pengalaman dan Dapatkan extra income!",
+  deskripsi: "",
+  // Penjelasan sebelum form (hapus bagian ini kalau tidak perlu). Form terbuka setelah tombol diklik.
+  pengantar: {
+    paragraf: [
+      "Hi, Educator! Are you eager to share your knowledge and experiences with others? And are you passionate about developing a career in education? Yes, you are here in the right space!",
+      "BNET Academy is open for Expert Tutor. Become an expert tutor by sharing your expertise to our Vocational High School Students and earning extra income!",
+      "We are open to encourage your skills as an Expert Tutor and will appreciate your efforts to work in Vocational Education. We can't wait for you to be a part of us!",
+    ],
+    tombol: "Daftar Sekarang",
+  },
   terimaKasih: "Pendaftaran kamu sudah kami terima. Kalau profilnya cocok, tim BNET Academy akan menghubungi lewat WhatsApp.",
   isian: [
     { nama: "nama", label: "Nama Lengkap", tipe: "teks", wajib: true },
@@ -48,6 +57,7 @@ window.FORM = {
   </header>
 
   <section class="kartu">
+    <div class="pengantar" id="pengantar" hidden></div>
     <form id="form" novalidate>
       <div id="isian"></div>
       <input class="madu" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

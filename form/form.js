@@ -6,11 +6,34 @@ const URL_APPS_SCRIPT = 'GANTI-URL-WEB-APP';
 
 const F = window.FORM;
 const $ = id => document.getElementById(id);
-document.title = F.judul + ' ' + F.judulMiring + ' | BNET Academy';
+document.title = (F.judul + ' ' + F.judulMiring).replace(/[,!.]+$/, '') + ' | BNET Academy';
 $('label').textContent = F.label || 'BNET Academy';
 $('judul').textContent = F.judul;
 $('judulMiring').textContent = F.judulMiring;
 $('deskripsi').textContent = F.deskripsi;
+if (!F.deskripsi) $('deskripsi').hidden = true;
+
+// Penjelasan sebelum form (opsional): form disembunyikan sampai tombol diklik
+if (F.pengantar) {
+  const box = $('pengantar');
+  F.pengantar.paragraf.forEach(t => { const el = document.createElement('p'); el.textContent = t; box.appendChild(el); });
+  if (F.pengantar.poin) {
+    const ul = document.createElement('ul');
+    F.pengantar.poin.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    box.appendChild(ul);
+  }
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'kirim'; btn.textContent = (F.pengantar.tombol || 'Isi Form') + ' ↓';
+  btn.onclick = () => {
+    btn.remove();
+    $('form').hidden = false;
+    $('form').classList.add('muncul');
+    $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  box.appendChild(btn);
+  box.hidden = false;
+  $('form').hidden = true;
+}
 
 // Tampilkan isian
 const form = $('form');
