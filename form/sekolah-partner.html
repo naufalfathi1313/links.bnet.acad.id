@@ -10,11 +10,11 @@
 <script>
 /* =====================================================================
    BAGIAN YANG BOLEH DIUBAH  ✏️
-   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak
+   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak, tetap (tidak tampil, isi "nilai")
    "wajib: true" = harus diisi. Judul kolom di Sheet = "label".
    ===================================================================== */
 window.FORM = {
-  id: "sekolah-partner",
+  id: "pendaftaran-sekolah",   // tab di Sheet (sama untuk Sekolah Partner & Kelas Industri)
   label: "BNET Academy · Karawang",
   judul: "Daftar Jadi",
   judulMiring: "Sekolah Partner.",
@@ -38,6 +38,8 @@ window.FORM = {
   },
   terimaKasih: "Data sekolah sudah kami terima. Tim BNET Academy akan segera menghubungi lewat WhatsApp.",
   isian: [
+    // ---- Pertanyaan dasar: SAMA di form Sekolah Partner & Kelas Industri ----
+    { nama: "program", label: "Program", tipe: "tetap", nilai: "Sekolah Partner" },   // pembeda, tidak tampil di form
     { nama: "sekolah", label: "Nama Sekolah", tipe: "teks", wajib: true, contoh: "SMKN 1 Karawang" },
     { nama: "npsn", label: "NPSN", tipe: "teks", contoh: "Boleh dikosongkan" },
     { nama: "kota", label: "Kota / Kabupaten", tipe: "teks", wajib: true, contoh: "Karawang" },
@@ -46,7 +48,11 @@ window.FORM = {
     { nama: "wa", label: "No. WhatsApp PIC", tipe: "wa", wajib: true, contoh: "08xxxxxxxxxx" },
     { nama: "email", label: "Email", tipe: "email", contoh: "nama@sekolah.sch.id" },
     { nama: "jurusan", label: "Jurusan yang ada di sekolah", tipe: "pilih-banyak", wajib: true, opsi: ["TKJ / TJKT", "RPL / PPLG", "TJAT", "Lainnya"] },
-    { nama: "pesan", label: "Pesan atau kebutuhan sekolah", tipe: "paragraf", contoh: "Ceritakan singkat kebutuhan sekolah" },
+    // ---- Pertanyaan khusus Sekolah Partner ----
+    { nama: "siswa", label: "Jumlah siswa TJKT (semua angkatan)", tipe: "angka", wajib: true, contoh: "250" },
+    { nama: "guru", label: "Jumlah guru produktif TJKT", tipe: "angka", contoh: "6" },
+    { nama: "layanan", label: "Layanan yang paling dibutuhkan", tipe: "pilih-banyak", opsi: ["Sinkronisasi kurikulum", "Upskilling & sertifikasi guru", "Akses LMS, modul, asesmen", "Certificate badge siswa", "Guru tamu industri", "Skill passport", "Penempatan PKL"] },
+    { nama: "pesan", label: "Pesan atau catatan", tipe: "paragraf", contoh: "Ceritakan singkat kebutuhan sekolah" },
   ],
 };
 /* ======================= SELESAI BAGIAN EDIT ======================= */

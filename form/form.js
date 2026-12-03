@@ -39,6 +39,7 @@ if (F.pengantar) {
 const form = $('form');
 const tempat = $('isian');
 F.isian.forEach((f, i) => {
+  if (f.tipe === 'tetap') return;   // isian tetap: tidak tampil, nilainya ikut terkirim
   const id = 'f' + i;
   const box = document.createElement('div');
   box.className = 'isian';
@@ -80,6 +81,7 @@ F.isian.forEach((f, i) => {
 function cek() {
   let ok = true;
   F.isian.forEach(f => {
+    if (f.tipe === 'tetap') return;
     const box = tempat.querySelector(`[data-nama="${f.nama}"]`);
     let benar = true;
     if (f.tipe === 'pilih-satu' || f.tipe === 'pilih-banyak') {
@@ -99,6 +101,7 @@ form.addEventListener('submit', async e => {
   if (!cek()) return;
   const data = { _form: F.id };
   F.isian.forEach(f => {
+    if (f.tipe === 'tetap') { data[f.label] = f.nilai; return; }
     data[f.label] = f.tipe === 'pilih-banyak'
       ? [...form.querySelectorAll(`[name="${f.nama}"]:checked`)].map(x => x.value).join(', ')
       : (form.querySelector(`[name="${f.nama}"]:checked`) || form.elements[f.nama]).value.trim();

@@ -10,11 +10,11 @@
 <script>
 /* =====================================================================
    BAGIAN YANG BOLEH DIUBAH  ✏️
-   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak
+   Tipe isian: teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak, tetap (tidak tampil, isi "nilai")
    "wajib: true" = harus diisi. Judul kolom di Sheet = "label".
    ===================================================================== */
 window.FORM = {
-  id: "kelas-industri",
+  id: "pendaftaran-sekolah",   // tab di Sheet (sama untuk Sekolah Partner & Kelas Industri)
   label: "BNET Academy · Karawang",
   judul: "Kelas Industri Program,",
   judulMiring: "Hadirkan praktisi industri langsung ke ruang kelas.",
@@ -35,15 +35,21 @@ window.FORM = {
   },
   terimaKasih: "Pengajuan kelas industri sudah kami terima. Tim BNET Academy akan menghubungi untuk diskusi jadwal.",
   isian: [
+    // ---- Pertanyaan dasar: SAMA di form Sekolah Partner & Kelas Industri ----
+    { nama: "program", label: "Program", tipe: "tetap", nilai: "Kelas Industri" },   // pembeda, tidak tampil di form
     { nama: "sekolah", label: "Nama Sekolah", tipe: "teks", wajib: true, contoh: "SMKN 1 Karawang" },
+    { nama: "npsn", label: "NPSN", tipe: "teks", contoh: "Boleh dikosongkan" },
     { nama: "kota", label: "Kota / Kabupaten", tipe: "teks", wajib: true, contoh: "Karawang" },
     { nama: "pic", label: "Nama PIC", tipe: "teks", wajib: true, contoh: "Nama lengkap" },
-    { nama: "jabatan", label: "Jabatan PIC", tipe: "teks", wajib: true, contoh: "Kaprodi TJKT" },
+    { nama: "jabatan", label: "Jabatan PIC", tipe: "dropdown", wajib: true, opsi: ["Kepala Sekolah", "Wakasek Humas / Hubin", "Kaprodi / Kajur", "Guru", "Lainnya"] },
     { nama: "wa", label: "No. WhatsApp PIC", tipe: "wa", wajib: true, contoh: "08xxxxxxxxxx" },
+    { nama: "email", label: "Email", tipe: "email", contoh: "nama@sekolah.sch.id" },
+    { nama: "jurusan", label: "Jurusan yang ada di sekolah", tipe: "pilih-banyak", wajib: true, opsi: ["TKJ / TJKT", "RPL / PPLG", "TJAT", "Lainnya"] },
+    // ---- Pertanyaan khusus Kelas Industri ----
     { nama: "kelas", label: "Kelas yang diminati", tipe: "pilih-banyak", wajib: true, opsi: ["Fiber Optik / FTTH", "Network Engineer", "Cyber Security"] },
-    { nama: "jumlah", label: "Perkiraan jumlah siswa", tipe: "angka", wajib: true, contoh: "36" },
+    { nama: "siswa", label: "Perkiraan jumlah siswa yang ikut", tipe: "angka", wajib: true, contoh: "36" },
     { nama: "waktu", label: "Rencana mulai", tipe: "dropdown", opsi: ["Secepatnya", "1–3 bulan lagi", "Semester depan", "Belum tahu"] },
-    { nama: "catatan", label: "Catatan", tipe: "paragraf", contoh: "Fasilitas lab, kebutuhan khusus, dll." },
+    { nama: "pesan", label: "Pesan atau catatan", tipe: "paragraf", contoh: "Fasilitas lab, kebutuhan khusus, dll." },
   ],
 };
 /* ======================= SELESAI BAGIAN EDIT ======================= */
