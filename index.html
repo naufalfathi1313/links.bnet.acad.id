@@ -239,8 +239,10 @@ fetch('feed.json', { cache: 'no-cache' })
       a.className = 'post';
       a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
       a.dataset.umamiEvent = 'IG post';
-      const img = new Image();
-      img.src = p.image; img.loading = 'lazy'; img.alt = '';
+      // Lazy load: gambar baru diunduh saat feed hampir terlihat di layar (lihat lihatGambar di bawah)
+      const img = document.createElement('img');
+      img.decoding = 'async'; img.width = 480; img.height = 600; img.alt = '';
+      img.dataset.src = p.image;
       a.appendChild(img);
       const cap = document.createElement('p');
       cap.textContent = p.caption || 'Lihat di Instagram';
@@ -249,6 +251,13 @@ fetch('feed.json', { cache: 'no-cache' })
       $('grid').appendChild(a);
     }
     if ($('grid').children.length) $('feed').hidden = false;
+    const muat = img => { img.src = img.dataset.src; };
+    if ('IntersectionObserver' in window) {
+      const lihatGambar = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { muat(e.target); lihatGambar.unobserve(e.target); }
+      }), { rootMargin: '0px 0px 40px 0px' });
+      $('grid').querySelectorAll('img').forEach(i => lihatGambar.observe(i));
+    } else $('grid').querySelectorAll('img').forEach(muat);
   })
   .catch(() => {});   // kalau feed gagal dimuat, bagian feed disembunyikan saja
 </script>

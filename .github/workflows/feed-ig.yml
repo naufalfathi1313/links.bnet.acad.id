@@ -33,6 +33,9 @@ jobs:
             echo "::warning::Gagal perpanjang token, cek IG_TOKEN"
           fi
 
+      - name: Pasang pengecil gambar
+        run: npm install --no-save sharp@0.33.5
+
       - name: Ambil postingan terbaru
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}

@@ -3,6 +3,9 @@
 // Butuh env IG_TOKEN (token akses Instagram, akun Business/Creator).
 import { writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 
+// sharp = pengecil gambar (dipasang di workflow). Kalau tidak ada, gambar disimpan ukuran asli.
+const sharp = await import('sharp').then(m => m.default).catch(() => null);
+
 const TOKEN = process.env.IG_TOKEN;
 const JUMLAH = 8;
 if (!TOKEN) throw new Error('IG_TOKEN belum diisi di GitHub Secrets');
@@ -27,7 +30,10 @@ for (const p of data.data) {
   const file = `ig/${p.id}.jpg`;
   const img = await fetch(src);
   if (!img.ok) continue;
-  await writeFile(file, Buffer.from(await img.arrayBuffer()));
+  // Gambar dikecilkan (lebar 480px, JPG kualitas 72) supaya halaman ringan, ±30–50 KB per gambar.
+  let buf = Buffer.from(await img.arrayBuffer());
+  if (sharp) buf = await sharp(buf).resize({ width: 480, withoutEnlargement: true }).jpeg({ quality: 72, mozjpeg: true }).toBuffer();
+  await writeFile(file, buf);
   items.push({
     id: p.id,
     type: p.media_type,
