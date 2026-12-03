@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNET Academy | Semua Link</title>
+<meta name="description" content="Website, Instagram, LinkedIn, konsultasi gratis via WhatsApp, dan komunitas BNET Academy.">
+<meta name="theme-color" content="#0A2647">
+<link rel="icon" type="image/png" href="logo-bnet-academy.png">
+<!-- Pratinjau saat link dibagikan di WA/IG/LinkedIn. GANTI URL kalau domain sudah ada. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="BNET Academy | Semua Link">
+<meta property="og:description" content="Website, Instagram, LinkedIn, konsultasi gratis via WhatsApp, dan komunitas BNET Academy.">
+<meta property="og:image" content="https://GANTI-DOMAIN/og-image.jpg">
+<meta property="og:url" content="https://GANTI-DOMAIN/">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Hitung klik (Umami, gratis). Hapus tanda komentar & isi ID setelah daftar di umami.is -->
+<!-- <script defer src="https://cloud.umami.is/script.js" data-website-id="GANTI-ID-UMAMI"></script> -->
+
+<script>
+/* =====================================================================
+   BAGIAN YANG BOLEH DIUBAH  ✏️
+   Ganti teks/link di bawah, simpan, push ke GitHub. Vercel update sendiri.
+   Tanda [ISI] = data yang belum ada, wajib diganti.
+   ===================================================================== */
+const DATA = {
+  label:   "BNET Academy · Karawang",
+  judul:   "Semua link,",
+  judulMiring: "di satu tempat.",               // baris kedua, miring kuning
+  tagline: "Kelas industri, lab praktik, dan sertifikasi untuk SMK. Pilih yang kamu butuhkan di bawah.",
+  video:   { file: "video.mp4", poster: "video-poster.jpg" },   // video di paling atas
+
+  // Urutan di sini = urutan tombol. "utama: true" = tombol kuning.
+  links: [
+    { label: "Konsultasi Gratis via WhatsApp", ikon: "wa", utama: true,
+      wa: { nomor: "62[ISI-NOMOR]", pesan: "Halo BNET Academy, saya mau konsultasi gratis soal kelas." } },
+    { label: "Website BNET Academy", ikon: "web",       url: "https://acad.bnet.id" },
+    { label: "Instagram @bnet.academy", ikon: "ig",     url: "https://www.instagram.com/bnet.academy/" },
+    { label: "LinkedIn BNET Academy", ikon: "linkedin", url: "https://www.linkedin.com/company/[ISI]" },
+    { label: "Gabung Komunitas", ikon: "komunitas",     url: "https://[ISI-LINK-KOMUNITAS]" },
+  ],
+
+  feedJudul: "Postingan terbaru",
+  feedMiring: "di Instagram.",
+  feedJumlah: 6,                                   // feed diisi otomatis dari feed.json
+  footer: "© 2026 BNET Academy",
+};
+/* ======================= SELESAI BAGIAN EDIT ======================= */
+</script>
+
+<style>
+  /* Font sama dengan website BNET Academy: Plus Jakarta Sans + Fraunces */
+  @font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+  /* Warna sama dengan website BNET Academy */
+  :root {
+    --navy: #0A2647;
+    --kuning: #FDD700;
+    --oranye: #F08A1C;
+    --oranye-teks: #B45309;
+    --krem: #F7F4EC;
+    --tinta: #0B1220;
+    --abu: #5B6474;
+    --rasio-video: 4 / 5;   /* ganti ke 9 / 16 kalau video portrait penuh, 16 / 9 kalau landscape */
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Jakarta", system-ui, sans-serif; background: var(--navy); color: var(--tinta); line-height: 1.55; }
+  .wrap { max-width: 480px; margin: 0 auto; }
+
+  /* ---------- Atas: video + judul (gaya hero website) ---------- */
+  .hero { position: relative; background: var(--navy); color: #fff; }
+  .video { position: relative; aspect-ratio: var(--rasio-video); overflow: hidden; }
+  .video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .video::after {   /* gradasi gelap supaya teks terbaca */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(8,22,44,.55) 0%, rgba(8,22,44,0) 28%, rgba(8,22,44,0) 55%, var(--navy) 100%);
+  }
+  .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+  .bar img { width: 110px; height: auto; display: block; }
+  .suara {
+    border: 0; background: var(--kuning); color: var(--navy); font: 700 13px "Jakarta", sans-serif;
+    padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .teks { position: relative; z-index: 2; margin-top: -96px; padding: 0 16px 8px; }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 360; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
+  h1 em { display: block; font-style: italic; color: var(--kuning); padding-left: 36px; }
+  .sub { margin-top: 14px; font-size: 16px; color: rgba(255,255,255,.85); }
+
+  /* ---------- Tombol link ---------- */
+  .links { display: grid; gap: 10px; padding: 22px 16px 36px; }
+  .btn {
+    display: flex; align-items: center; gap: 12px; text-decoration: none;
+    font-size: 16px; font-weight: 700; color: #fff; min-height: 58px; padding: 8px 8px 8px 20px;
+    border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
+    transition: transform var(--dur, .4s) var(--ease), background .25s;
+  }
+  .btn.utama { background: var(--kuning); color: var(--navy); border-color: var(--kuning); }
+  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); }
+  .btn.utama:hover { background: #FFE033; }
+  .btn:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
+  .btn svg.ikon { flex: none; width: 22px; height: 22px; }
+  .btn span { flex: 1; }
+  .panah {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(255,255,255,.14);
+  }
+  .btn.utama .panah { background: rgba(10,38,71,.12); }
+  .panah svg { width: 16px; height: 16px; }
+
+  /* ---------- Feed IG (bagian krem) ---------- */
+  .feed { background: var(--krem); border-radius: 28px 28px 0 0; padding: 36px 16px 28px; }
+  .feed h2 { font-family: "Fraunces", Georgia, serif; font-weight: 380; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -.01em; }
+  .feed h2 em { color: var(--oranye-teks); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+  .post {
+    position: relative; display: block; text-decoration: none; color: var(--navy); background: #fff;
+    border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(10,38,71,.45);
+    transition: transform .4s var(--ease);
+  }
+  .post:hover { transform: translateY(-3px); }
+  .post:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  .post p { font-size: 13px; font-weight: 600; margin: 10px 12px 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post .tipe {
+    position: absolute; top: 8px; right: 8px; background: var(--kuning); color: var(--navy);
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  }
+  .lihat {
+    display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 20px; text-decoration: none;
+    background: var(--oranye); color: var(--navy); font-weight: 700; padding: 14px; border-radius: 12px;
+  }
+  footer { text-align: center; font-size: 13px; color: var(--abu); padding-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { .btn, .post { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div class="bar">
+      <img src="logo-bnet-academy-light.png" alt="BNET Academy" width="360" height="132">
+      <button class="suara" id="suara" type="button" aria-pressed="false">🔇 Suara</button>
+    </div>
+    <div class="video"><video id="video" autoplay muted loop playsinline preload="metadata"></video></div>
+    <div class="teks">
+      <p class="label" id="label"></p>
+      <h1><span id="judul"></span><em id="judulMiring"></em></h1>
+      <p class="sub" id="tagline"></p>
+    </div>
+    <nav class="links" id="links" aria-label="Link BNET Academy"></nav>
+  </section>
+
+  <section class="feed" id="feed" hidden>
+    <h2><span id="feedJudul"></span> <em id="feedMiring"></em></h2>
+    <div class="grid" id="grid"></div>
+    <a class="lihat" href="https://www.instagram.com/bnet.academy/" data-umami-event="IG lihat semua">Lihat semua di Instagram →</a>
+    <footer id="footer"></footer>
+  </section>
+</main>
+
+<script>
+const IKON = {
+  wa: '<svg class="ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>',
+  web: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  ig: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  linkedin: '<svg class="ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg>',
+  komunitas: '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a5 5 0 0 1 5 5"/></svg>',
+};
+const PANAH = '<b class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>';
+const $ = id => document.getElementById(id);
+
+// Isi teks
+for (const k of ['label', 'judul', 'judulMiring', 'tagline', 'feedJudul', 'feedMiring', 'footer']) $(k).textContent = DATA[k];
+
+// Video
+const video = $('video');
+video.src = DATA.video.file;
+video.poster = DATA.video.poster;
+$('suara').onclick = () => {
+  video.muted = !video.muted;
+  if (!video.muted) video.play();
+  $('suara').textContent = video.muted ? '🔇 Suara' : '🔊 Suara';
+  $('suara').setAttribute('aria-pressed', String(!video.muted));
+};
+
+// Tombol link
+for (const l of DATA.links) {
+  const a = document.createElement('a');
+  a.className = 'btn' + (l.utama ? ' utama' : '');
+  a.href = l.wa ? 'https://wa.me/' + l.wa.nomor.replace(/\D/g, '') + '?text=' + encodeURIComponent(l.wa.pesan) : l.url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.dataset.umamiEvent = l.label;           // dihitung otomatis oleh Umami
+  a.innerHTML = (IKON[l.ikon] || '') + '<span></span>' + PANAH;
+  a.querySelector('span').textContent = l.label;
+  $('links').appendChild(a);
+}
+
+// Feed IG (feed.json diperbarui otomatis oleh GitHub Actions)
+fetch('feed.json', { cache: 'no-cache' })
+  .then(r => r.json())
+  .then(feed => {
+    const label = { VIDEO: '▶ Reel', CAROUSEL_ALBUM: 'Carousel' };
+    for (const p of feed.items.slice(0, DATA.feedJumlah)) {
+      const a = document.createElement('a');
+      a.className = 'post';
+      a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+      a.dataset.umamiEvent = 'IG post';
+      const img = new Image();
+      img.src = p.image; img.loading = 'lazy'; img.alt = '';
+      a.appendChild(img);
+      const cap = document.createElement('p');
+      cap.textContent = p.caption || 'Lihat di Instagram';
+      a.appendChild(cap);
+      if (label[p.type]) a.insertAdjacentHTML('beforeend', '<span class="tipe">' + label[p.type] + '</span>');
+      $('grid').appendChild(a);
+    }
+    if ($('grid').children.length) $('feed').hidden = false;
+  })
+  .catch(() => {});   // kalau feed gagal dimuat, bagian feed disembunyikan saja
+</script>
+</body>
+</html>

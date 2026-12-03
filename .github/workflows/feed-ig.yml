@@ -1,0 +1,48 @@
+name: Update feed Instagram
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"   # tiap 3 jam: ambil postingan terbaru
+    - cron: "0 1 * * 1"     # tiap Senin 08.00 WIB: perpanjang token (berlaku 60 hari)
+  workflow_dispatch: {}      # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: write
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Perpanjang token (tiap Senin atau saat dijalankan manual)
+        if: github.event.schedule == '0 1 * * 1' || github.event_name == 'workflow_dispatch'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [[ "$IG_TOKEN" == EAA* ]]; then echo "Token system-user, tidak perlu diperpanjang"; exit 0; fi
+          BARU=$(curl -sf "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN" | jq -r .access_token)
+          if [ -n "$BARU" ] && [ "$BARU" != "null" ]; then
+            gh secret set IG_TOKEN --body "$BARU" --repo "$GITHUB_REPOSITORY"
+            echo "Token diperpanjang"
+          else
+            echo "::warning::Gagal perpanjang token, cek IG_TOKEN"
+          fi
+
+      - name: Ambil postingan terbaru
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: node scripts/ambil-feed-ig.mjs
+
+      - name: Simpan kalau ada post baru
+        run: |
+          git add feed.json ig/
+          if git diff --cached --quiet; then echo "Tidak ada post baru"; exit 0; fi
+          git config user.name "feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update feed Instagram"
+          git push
