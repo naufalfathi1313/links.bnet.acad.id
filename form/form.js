@@ -2,7 +2,7 @@
    =====================================================================
    ✏️ Tempel URL Web App Apps Script di sini (lihat form/apps-script/CARA-PASANG.md)
    ===================================================================== */
-const URL_APPS_SCRIPT = 'GANTI-URL-WEB-APP';
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzztD4_GxKj7bAi3qzo0E4MfgsKhX3zKuZuHch8SAuOy_aoWneg2sNj5l6nUdYvAgM/exec';
 
 /* Tipe isian yang dikenali:
    bagian (judul section), teks, email, wa, angka, link, paragraf, dropdown, pilih-satu, pilih-banyak,
