@@ -26,9 +26,9 @@
    ===================================================================== */
 const DATA = {
   label:   "BNET Academy · Karawang",
-  judul:   "Semua link,",
-  judulMiring: "di satu tempat.",               // baris kedua, miring kuning
-  tagline: "Kelas industri, lab praktik, dan sertifikasi untuk SMK. Pilih yang kamu butuhkan di bawah.",
+  judul:   "Bangun SMK,",
+  judulMiring: "bareng industri.",               // baris kedua, miring kuning
+  tagline: "Jadi sekolah partner, buka kelas industri, atau gabung jadi Tutor Expert. Semua mulai dari sini.",
   video:   { file: "video.mp4", poster: "video-poster.jpg" },   // video di paling atas
 
   // Urutan di sini = urutan tombol (urutan dari Bu Zulfah). "utama: true" = tombol kuning.
@@ -53,10 +53,10 @@ const DATA = {
 </script>
 
 <style>
-  /* Font sama dengan website BNET Academy: Plus Jakarta Sans + Fraunces */
-  @font-face { font-family: "Jakarta"; src: url(fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+  /* Font: Uncut Sans */
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
   /* Warna sama dengan website BNET Academy */
   :root {
@@ -74,7 +74,7 @@ const DATA = {
   :root, [data-tema="biru"] { --latar: var(--navy); --label: var(--kuning); --utama-bg: var(--kuning); --utama-teks: var(--navy); }
   [data-tema="oranye"] { --latar: #D63E0F; --label: #FFFFFF; --utama-bg: var(--navy); --utama-teks: #FFFFFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Jakarta", system-ui, sans-serif; background: var(--latar); color: var(--tinta); line-height: 1.55; }
+  body { font-family: "Uncut Sans", system-ui, sans-serif; background: var(--latar); color: var(--tinta); line-height: 1.55; }
   .wrap { max-width: 480px; margin: 0 auto; }
 
   /* ---------- Atas: video + judul (gaya hero website) ---------- */
@@ -88,13 +88,13 @@ const DATA = {
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bar img { width: 110px; height: auto; display: block; }
   .suara {
-    border: 0; background: var(--kuning); color: var(--navy); font: 700 13px "Jakarta", sans-serif;
+    border: 0; background: var(--kuning); color: var(--navy); font: 700 13px "Uncut Sans", sans-serif;
     padding: 10px 16px; border-radius: 999px; cursor: pointer;
   }
   .teks { position: relative; z-index: 2; padding: 24px 16px 8px; }
   .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
-  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 360; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
-  h1 em { display: block; font-style: italic; color: var(--kuning); padding-left: 36px; }
+  h1 { font-weight: 700; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
+  h1 em { display: block; font-style: normal; color: var(--kuning); padding-left: 36px; }
   .sub { margin-top: 14px; font-size: 16px; color: rgba(255,255,255,.85); }
 
   /* ---------- Tombol link ---------- */
@@ -120,8 +120,8 @@ const DATA = {
 
   /* ---------- Feed IG (bagian krem) ---------- */
   .feed { background: var(--krem); border-radius: 28px 28px 0 0; padding: 36px 16px 28px; }
-  .feed h2 { font-family: "Fraunces", Georgia, serif; font-weight: 380; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -.01em; }
-  .feed h2 em { color: var(--oranye-teks); }
+  .feed h2 { font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -.01em; }
+  .feed h2 em { font-style: normal; color: var(--oranye-teks); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
   .post {
     position: relative; display: block; text-decoration: none; color: var(--navy); background: #fff;

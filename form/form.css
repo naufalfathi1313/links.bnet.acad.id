@@ -1,7 +1,8 @@
 /* Gaya semua halaman form, sama dengan halaman link (website BNET Academy) */
-@font-face { font-family: "Jakarta"; src: url(../fonts/plus-jakarta-sans.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+/* Font: Uncut Sans */
+@font-face { font-family: "Uncut Sans"; src: url(../fonts/uncut-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url(../fonts/uncut-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url(../fonts/uncut-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --navy: #0A2647;
@@ -15,7 +16,7 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: "Jakarta", system-ui, sans-serif; background: var(--krem); color: var(--tinta); line-height: 1.55; }
+body { font-family: "Uncut Sans", system-ui, sans-serif; background: var(--krem); color: var(--tinta); line-height: 1.55; }
 .wrap { max-width: 560px; margin: 0 auto; }
 
 /* Kepala halaman */
@@ -24,8 +25,8 @@ body { font-family: "Jakarta", system-ui, sans-serif; background: var(--krem); c
 .atas img { width: 110px; height: auto; display: block; }
 .kembali { color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); }
 .label { margin-top: 32px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
-h1 { font-family: "Fraunces", Georgia, serif; font-weight: 360; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin-top: 10px; }
-h1 em { display: block; font-style: italic; color: var(--kuning); }
+h1 { font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin-top: 10px; }
+h1 em { display: block; font-style: normal; color: var(--kuning); }
 .deskripsi { margin-top: 12px; color: rgba(255,255,255,.85); }
 
 /* Kartu form */
@@ -73,7 +74,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 .terkirim circle { stroke-dasharray: 240; stroke-dashoffset: 240; animation: gambar .7s var(--ease) forwards; }
 .terkirim path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: gambar .45s .55s var(--ease) forwards; }
 @keyframes gambar { to { stroke-dashoffset: 0; } }
-.terkirim h2 { font-family: "Fraunces", Georgia, serif; font-weight: 380; font-size: 30px; color: var(--navy); margin-top: 14px; }
+.terkirim h2 { font-weight: 700; font-size: 30px; color: var(--navy); margin-top: 14px; }
 .terkirim p { color: var(--abu); margin-top: 8px; }
 .terkirim a { display: inline-block; margin-top: 20px; text-decoration: none; font-weight: 700; color: var(--navy); background: var(--kuning); padding: 12px 22px; border-radius: 999px; }
 .sukses form { display: none; }
@@ -86,7 +87,7 @@ legend { padding: 0; }
 
 /* Penjelasan sebelum form */
 .pengantar p { font-size: 16px; color: var(--tinta); margin-bottom: 14px; }
-.pengantar p:first-child { font-family: "Fraunces", Georgia, serif; font-size: 22px; line-height: 1.3; color: var(--navy); }
+.pengantar p:first-child { font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--navy); }
 .pengantar .kirim { margin-top: 10px; }
 form[hidden] { display: none; }
 .muncul { animation: muncul .6s var(--ease); scroll-margin-top: 16px; }
