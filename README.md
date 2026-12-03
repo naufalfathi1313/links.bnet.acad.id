@@ -31,6 +31,8 @@ Kalau feed gagal dimuat, bagian feed otomatis disembunyikan (tombol link tetap j
 ## Form pendaftaran (simpan ke Google Sheets)
 Halaman: `form/sekolah-partner`, `form/kelas-industri`, `form/tutor-expert`. Pertanyaan form sekolah (dipakai Sekolah Partner & Kelas Industri) ada di `form/form-sekolah.js`; pertanyaan Tutor di `form/tutor-expert.html`. Link referral: tambahkan `?ref=KODE` di belakang link form, kodenya masuk kolom Referral ID. Pasang penyimpan Sheets (nama file Sheet: **Leads Links BNET Academy**): `form/apps-script/CARA-PASANG.md`.
 
+Halaman admin leads: `/admin` (password diatur di Properti skrip Apps Script, lihat CARA-PASANG.md).
+
 ## Hitung klik
 Daftar gratis di umami.is, lalu buka komentar script Umami di `<head>` dan isi ID-nya. Setiap tombol sudah diberi nama event.
 

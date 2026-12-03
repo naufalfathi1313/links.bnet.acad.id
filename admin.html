@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Leads BNET Academy</title>
+<link rel="icon" href="logo-bnet-academy.png">
+<style>
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Uncut Sans"; src: url(fonts/uncut-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  :root {
+    --navy: #0A2647; --kuning: #FDD700; --oranye: #CB3C10; --krem: #F7F4EC; --putih: #fff;
+    --tinta: #0B1220; --abu: #5B6474; --garis: rgba(10,38,71,.12); --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Uncut Sans", system-ui, sans-serif; background: var(--krem); color: var(--tinta); line-height: 1.5; min-height: 100vh; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  header { background: var(--navy); color: #fff; padding: 16px 0 64px; border-radius: 0 0 28px 28px; }
+  .atas { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .atas img { width: 110px; display: block; }
+  .keluar { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .label { margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
+  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; margin-top: 8px; }
+  .sub { color: rgba(255,255,255,.8); margin-top: 6px; }
+
+  main { margin-top: -40px; padding-bottom: 48px; }
+  .kartu { background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 30px 60px -34px rgba(10,38,71,.45); }
+
+  /* Login */
+  #login { max-width: 420px; margin: 0 auto; }
+  #login label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .input { width: 100%; font-size: 16px; background: var(--krem); border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; }
+  .input:focus { outline: none; border-color: var(--navy); background: #fff; }
+  .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 15px; transition: transform .3s var(--ease), filter .2s; white-space: nowrap; }
+  .tombol:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .tombol:disabled { opacity: .6; cursor: wait; transform: none; }
+  .utama { background: var(--oranye); color: #fff; }
+  .kedua { background: var(--krem); color: var(--navy); }
+  .bahaya { background: #fff; color: var(--oranye); box-shadow: inset 0 0 0 1.5px var(--oranye); }
+  #login .utama { width: 100%; margin-top: 14px; padding: 14px; }
+  .error { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #FBE3D9; color: var(--oranye); font-size: 14px; }
+
+  /* Dashboard */
+  #dasbor { display: none; }
+  .masuk #login { display: none; }
+  .masuk #dasbor { display: block; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .tab { flex: none; border: 0; background: var(--krem); color: var(--navy); border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  .tab b { display: inline-block; min-width: 22px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff; font-size: 12px; }
+  .tab[aria-selected=true] { background: var(--navy); color: #fff; }
+  .tab[aria-selected=true] b { background: var(--kuning); color: var(--navy); }
+
+  .ringkas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
+  .angka { border: 0; text-align: left; background: var(--krem); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+  .angka strong { display: block; font-size: 24px; line-height: 1.1; color: var(--navy); }
+  .angka span { font-size: 12px; color: var(--abu); font-weight: 500; }
+  .angka[aria-pressed=true] { outline: 2px solid var(--navy); background: #fff; }
+
+  .alat { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .alat .input { flex: 1 1 220px; width: auto; }
+  .alat .tombol { padding: 10px 14px; font-size: 14px; }
+
+  .daftar { margin-top: 14px; display: grid; gap: 8px; }
+  .lead { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--garis); background: #fff; border-radius: 16px; padding: 14px 16px; cursor: pointer; transition: border-color .2s, transform .3s var(--ease); }
+  .lead:hover { border-color: var(--navy); transform: translateY(-1px); }
+  .lead .nama { font-weight: 700; color: var(--navy); font-size: 16px; overflow-wrap: anywhere; }
+  .lead .info { grid-column: 1; color: var(--abu); font-size: 13px; overflow-wrap: anywhere; }
+  .lead .badge { grid-row: 1 / span 2; grid-column: 2; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #E4EBF7; color: var(--navy); }
+  /* Warna status hanya dari palet BNET Academy */
+  .badge.s-Baru { background: var(--kuning); color: var(--navy); }
+  .badge.s-Dihubungi { background: #E4EBF7; color: var(--navy); }
+  .badge.s-Follow-up { background: #FBE3D9; color: var(--oranye); }
+  .badge.s-Deal { background: var(--navy); color: #fff; }
+  .badge.s-Tidak { background: var(--krem); color: var(--abu); }
+  .kosong { text-align: center; color: var(--abu); padding: 32px 8px; }
+
+  /* Detail */
+  dialog { border: 0; padding: 0; margin: auto; width: min(640px, calc(100% - 24px)); max-height: calc(100% - 24px); border-radius: 22px; background: #fff; color: var(--tinta); box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
+  dialog::backdrop { background: rgba(10,38,71,.55); backdrop-filter: blur(3px); }
+  dialog[open] { animation: muncul .35s var(--ease); }
+  @keyframes muncul { from { opacity: 0; transform: translateY(16px) scale(.98); } }
+  .d-kepala { position: sticky; top: 0; background: var(--navy); color: #fff; padding: 18px 20px; display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; z-index: 1; }
+  .d-kepala h2 { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
+  .d-kepala small { color: rgba(255,255,255,.75); }
+  .tutup { flex: none; background: rgba(255,255,255,.12); color: #fff; border: 0; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .d-isi { padding: 18px 20px 20px; }
+  .kontak { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .kelola { background: var(--krem); border-radius: 16px; padding: 14px; display: grid; gap: 10px; margin-bottom: 18px; }
+  .kelola label { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .kelola .input { background: #fff; }
+  .kelola textarea { min-height: 80px; resize: vertical; }
+  .kelola .baris-tombol { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+  dl { display: grid; gap: 12px; }
+  dt { font-size: 12px; font-weight: 700; color: var(--abu); text-transform: uppercase; letter-spacing: .04em; }
+  dd { overflow-wrap: anywhere; white-space: pre-wrap; }
+  dd a { color: var(--navy); font-weight: 500; }
+
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: .35s var(--ease); pointer-events: none; z-index: 10; }
+  .toast.tampil { transform: translate(-50%, 0); opacity: 1; }
+
+  /* Tabel (desktop) */
+  .tabel { display: none; width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+  .tabel th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--abu); font-weight: 700; padding: 10px 12px; border-bottom: 1.5px solid var(--garis); }
+  .tabel td { padding: 12px; border-bottom: 1px solid var(--garis); vertical-align: middle; overflow-wrap: anywhere; }
+  .tabel tbody tr { cursor: pointer; transition: background .15s; }
+  .tabel tbody tr:hover { background: var(--krem); }
+  .tabel tbody tr.dipilih { background: #E4EBF7; }
+  .tabel td.nama { font-weight: 700; color: var(--navy); }
+  .tabel td.waktu { color: var(--abu); white-space: nowrap; }
+
+  /* HP: kartu + detail muncul dari bawah */
+  @media (max-width: 899px) {
+    h1 { font-size: 28px; }
+    .ringkas { grid-template-columns: repeat(3, 1fr); }
+    .alat .tombol { flex: 1; }
+    dialog { width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+    dialog[open] { animation: naik .4s var(--ease); }
+    @keyframes naik { from { transform: translateY(100%); } }
+    .d-isi { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  }
+  /* Desktop: tabel + detail jadi panel di kanan */
+  @media (min-width: 900px) {
+    .kartu { padding: 24px 28px; }
+    .daftar { display: none; }
+    .tabel { display: table; }
+    .alat .input { flex: 1 1 320px; }
+    dialog { width: 460px; max-width: 460px; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; border-radius: 22px 0 0 22px; }
+    dialog[open] { animation: geser .4s var(--ease); }
+    @keyframes geser { from { transform: translateX(100%); } }
+    dialog::backdrop { background: rgba(10,38,71,.25); backdrop-filter: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="atas">
+      <img src="logo-bnet-academy-light.png" alt="BNET Academy">
+      <button class="keluar" id="keluar" hidden>Keluar</button>
+    </div>
+    <p class="label">Halaman admin</p>
+    <h1>Kelola Leads</h1>
+    <p class="sub">Pendaftar dari form Sekolah Partner, Kelas Industri, dan Tutor Expert.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="login" class="kartu">
+    <label for="pw">Password admin</label>
+    <input class="input" id="pw" type="password" autocomplete="current-password" required>
+    <button class="tombol utama" id="tombol-masuk">Masuk</button>
+    <p class="error" id="error-login"></p>
+  </form>
+
+  <section id="dasbor" class="kartu">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="ringkas" id="ringkas"></div>
+    <div class="alat">
+      <input class="input" id="cari" type="search" placeholder="Cari nama, sekolah, kota, nomor…">
+      <button class="tombol kedua" id="muat">↻ Muat ulang</button>
+      <button class="tombol kedua" id="unduh">⬇ Unduh CSV</button>
+      <a class="tombol kedua" id="buka-sheet" target="_blank" rel="noopener">Buka Sheet ↗</a>
+    </div>
+    <div class="daftar" id="daftar"></div>
+    <table class="tabel" id="tabel"></table>
+  </section>
+</main>
+
+<dialog id="detail">
+  <div class="d-kepala">
+    <div><h2 id="d-judul"></h2><small id="d-waktu"></small></div>
+    <button class="tutup" id="tutup" aria-label="Tutup">×</button>
+  </div>
+  <div class="d-isi">
+    <div class="kontak" id="d-kontak"></div>
+    <div class="kelola">
+      <label for="d-status">Status</label>
+      <select class="input" id="d-status"></select>
+      <label for="d-catatan">Catatan admin</label>
+      <textarea class="input" id="d-catatan" placeholder="Mis. sudah ditelepon 3 Des, minta proposal"></textarea>
+      <div class="baris-tombol">
+        <button class="tombol bahaya" id="d-hapus">Hapus lead</button>
+        <button class="tombol utama" id="d-simpan">Simpan</button>
+      </div>
+    </div>
+    <dl id="d-data"></dl>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* URL Apps Script, sama dengan di form/form.js */
+const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbzztD4_GxKj7bAi3qzo0E4MfgsKhX3zKuZuHch8SAuOy_aoWneg2sNj5l6nUdYvAgM/exec';
+/* Kolom yang dipakai jadi judul kartu lead (yang pertama ketemu) */
+const KOLOM_NAMA = ['Nama sekolah', 'Nama lengkap', 'Nama'];
+const KOLOM_INFO = ['Kabupaten/Kota', 'Program kerja sama yang diminati', 'Nama lengkap PIC', 'Bidang keahlian', 'Kota domisili'];
+const SEMBUNYI = ['Waktu', 'Status', 'Catatan Admin'];
+
+const $ = id => document.getElementById(id);
+let PW = '', DATA = null, TAB = 0, FILTER = '', AKTIF = null;
+try { PW = sessionStorage.getItem('pw-admin') || ''; } catch (e) {}
+
+async function api(isi) {
+  const r = await fetch(URL_APPS_SCRIPT, { method: 'POST', body: JSON.stringify({ ...isi, password: PW }) });
+  const h = await r.json();
+  if (!h.ok) throw new Error(h.error || 'Gagal');
+  return h;
+}
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('tampil'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('tampil'), 2200); }
+function tgl(iso) { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function kelasStatus(s) { return 's-' + String(s || 'Baru').split(' ')[0]; }
+
+async function muat() {
+  $('muat').disabled = true;
+  try {
+    DATA = await api({ _aksi: 'daftar' });
+    DATA.tabs.forEach(t => t.baris.reverse());   // terbaru di atas
+    document.body.classList.add('masuk'); $('keluar').hidden = false;
+    $('buka-sheet').href = DATA.url;
+    TAB = Math.min(TAB, Math.max(DATA.tabs.length - 1, 0));
+    gambar();
+  } finally { $('muat').disabled = false; }
+}
+
+function nilai(tab, row, kolom) { const i = tab.judul.indexOf(kolom); return i < 0 ? '' : row.data[i]; }
+function pertama(tab, row, daftar) { for (const k of daftar) { const v = nilai(tab, row, k); if (v) return v; } return ''; }
+
+function gambar() {
+  const tabs = DATA.tabs;
+  $('tabs').innerHTML = tabs.map((t, i) => `<button class="tab" role="tab" aria-selected="${i === TAB}" data-i="${i}">${esc(t.nama)}<b>${t.baris.length}</b></button>`).join('')
+    || '<p class="kosong">Belum ada tab leads di Sheet.</p>';
+  const t = tabs[TAB];
+  if (!t) { $('ringkas').innerHTML = ''; $('daftar').innerHTML = ''; return; }
+  const hitung = s => t.baris.filter(r => (nilai(t, r, 'Status') || 'Baru') === s).length;
+  $('ringkas').innerHTML = DATA.status.map(s => `<button class="angka" data-s="${esc(s)}" aria-pressed="${FILTER === s}"><strong>${hitung(s)}</strong><span>${esc(s)}</span></button>`).join('');
+
+  const q = $('cari').value.trim().toLowerCase();
+  const tampil = t.baris.filter(r => (!FILTER || (nilai(t, r, 'Status') || 'Baru') === FILTER) && (!q || r.data.join(' ').toLowerCase().includes(q)));
+  $('daftar').innerHTML = tampil.map(r => {
+    const st = nilai(t, r, 'Status') || 'Baru';
+    const info = [pertama(t, r, KOLOM_INFO), tgl(nilai(t, r, 'Waktu'))].filter(Boolean).join(' · ');
+    return `<button class="lead" data-b="${r.baris}"><span class="nama">${esc(pertama(t, r, KOLOM_NAMA) || 'Tanpa nama')}</span><span class="badge ${kelasStatus(st)}">${esc(st)}</span><span class="info">${esc(info)}</span></button>`;
+  }).join('') || `<p class="kosong">${t.baris.length ? 'Tidak ada yang cocok.' : 'Belum ada pendaftar.'}</p>`;
+  // Tabel desktop: kolom info diambil dari judul yang ada di tab ini
+  const infoKol = KOLOM_INFO.filter(k => t.judul.includes(k)).slice(0, 2);
+  $('tabel').innerHTML = tampil.length ? `<thead><tr><th>Nama</th>${infoKol.map(k => `<th>${esc(k)}</th>`).join('')}<th>Masuk</th><th>Status</th></tr></thead><tbody>`
+    + tampil.map(r => { const st = nilai(t, r, 'Status') || 'Baru';
+      return `<tr data-b="${r.baris}" class="${AKTIF && AKTIF.r === r ? 'dipilih' : ''}"><td class="nama">${esc(pertama(t, r, KOLOM_NAMA) || 'Tanpa nama')}</td>${infoKol.map(k => `<td>${esc(nilai(t, r, k))}</td>`).join('')}<td class="waktu">${esc(tgl(nilai(t, r, 'Waktu')))}</td><td><span class="badge ${kelasStatus(st)}">${esc(st)}</span></td></tr>`; }).join('') + '</tbody>'
+    : `<tbody><tr><td class="kosong">${t.baris.length ? 'Tidak ada yang cocok.' : 'Belum ada pendaftar.'}</td></tr></tbody>`;
+}
+
+function bukaDetail(b) {
+  const t = DATA.tabs[TAB]; const r = t.baris.find(x => x.baris === b); if (!r) return;
+  AKTIF = { t, r };
+  $('d-judul').textContent = pertama(t, r, KOLOM_NAMA) || 'Tanpa nama';
+  $('d-waktu').textContent = 'Masuk ' + tgl(nilai(t, r, 'Waktu'));
+  const st = nilai(t, r, 'Status') || 'Baru';
+  $('d-status').innerHTML = DATA.status.concat(DATA.status.includes(st) ? [] : [st]).map(s => `<option ${s === st ? 'selected' : ''}>${esc(s)}</option>`).join('');
+  $('d-catatan').value = nilai(t, r, 'Catatan Admin');
+
+  const wa = t.judul.find(k => /whatsapp/i.test(k)), em = t.judul.find(k => /^email/i.test(k));
+  const noWa = String(nilai(t, r, wa) || '').replace(/\D/g, '').replace(/^0/, '62');
+  $('d-kontak').innerHTML = (noWa ? `<a class="tombol utama" target="_blank" rel="noopener" href="https://wa.me/${noWa}">Chat WhatsApp</a>` : '')
+    + (nilai(t, r, em) ? `<a class="tombol kedua" href="mailto:${esc(nilai(t, r, em))}">Kirim email</a>` : '');
+
+  $('d-data').innerHTML = t.judul.map((k, i) => {
+    const v = r.data[i];
+    if (SEMBUNYI.includes(k) || !v) return '';
+    const isi = /^https?:\/\//.test(v) ? `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v);
+    return `<div><dt>${esc(k)}</dt><dd>${isi}</dd></div>`;
+  }).join('');
+  $('detail').showModal();
+  document.querySelectorAll('.tabel tr').forEach(x => x.classList.toggle('dipilih', +x.dataset.b === b));
+}
+
+async function simpan() {
+  const { t, r } = AKTIF; const btn = $('d-simpan');
+  btn.disabled = true; btn.textContent = 'Menyimpan…';
+  try {
+    await api({ _aksi: 'ubah', tab: t.nama, baris: r.baris, waktu: nilai(t, r, 'Waktu'), status: $('d-status').value, catatan: $('d-catatan').value });
+    ['Status', 'Catatan Admin'].forEach(k => { if (!t.judul.includes(k)) { t.judul.push(k); t.baris.forEach(x => x.data.push('')); } });
+    r.data[t.judul.indexOf('Status')] = $('d-status').value;
+    r.data[t.judul.indexOf('Catatan Admin')] = $('d-catatan').value;
+    $('detail').close(); gambar(); toast('Tersimpan ✓');
+  } catch (e) { alert(e.message); }
+  finally { btn.disabled = false; btn.textContent = 'Simpan'; }
+}
+
+async function hapus() {
+  const { t, r } = AKTIF;
+  if (!confirm('Hapus lead "' + (pertama(t, r, KOLOM_NAMA) || 'ini') + '" dari Sheet? Tidak bisa dibatalkan.')) return;
+  const btn = $('d-hapus'); btn.disabled = true;
+  try {
+    await api({ _aksi: 'hapus', tab: t.nama, baris: r.baris, waktu: nilai(t, r, 'Waktu') });
+    $('detail').close(); toast('Lead dihapus'); await muat();
+  } catch (e) { alert(e.message); }
+  finally { btn.disabled = false; }
+}
+
+function unduh() {
+  const t = DATA.tabs[TAB]; if (!t) return;
+  const sel = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const isi = [t.judul].concat(t.baris.slice().reverse().map(r => r.data.map((v, i) => t.judul[i] === 'Waktu' ? tgl(v) : v)))
+    .map(b => b.map(sel).join(',')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + isi], { type: 'text/csv;charset=utf-8' }));
+  a.download = t.nama + ' ' + new Date().toISOString().slice(0, 10) + '.csv'; a.click();
+}
+
+$('login').addEventListener('submit', async e => {
+  e.preventDefault(); PW = $('pw').value; $('error-login').style.display = 'none';
+  const btn = $('tombol-masuk'); btn.disabled = true; btn.textContent = 'Memeriksa…';
+  try { await muat(); try { sessionStorage.setItem('pw-admin', PW); } catch (e) {} }
+  catch (err) { $('error-login').textContent = err.message === 'Password salah.' ? 'Password salah.' : 'Gagal masuk: ' + err.message; $('error-login').style.display = 'block'; }
+  finally { btn.disabled = false; btn.textContent = 'Masuk'; }
+});
+$('keluar').onclick = () => { try { sessionStorage.removeItem('pw-admin'); } catch (e) {} location.reload(); };
+$('tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { TAB = +b.dataset.i; FILTER = ''; gambar(); } };
+$('ringkas').onclick = e => { const b = e.target.closest('.angka'); if (b) { FILTER = FILTER === b.dataset.s ? '' : b.dataset.s; gambar(); } };
+$('daftar').onclick = e => { const b = e.target.closest('.lead'); if (b) bukaDetail(+b.dataset.b); };
+$('tabel').onclick = e => { const b = e.target.closest('tr[data-b]'); if (b) bukaDetail(+b.dataset.b); };
+$('detail').addEventListener('close', () => { AKTIF = null; document.querySelectorAll('.tabel tr.dipilih').forEach(x => x.classList.remove('dipilih')); });
+$('cari').oninput = gambar;
+$('muat').onclick = () => muat().then(() => toast('Data terbaru ✓')).catch(e => alert(e.message));
+$('unduh').onclick = unduh;
+$('tutup').onclick = () => $('detail').close();
+$('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
+$('d-simpan').onclick = simpan;
+$('d-hapus').onclick = hapus;
+
+if (PW) muat().catch(() => { PW = ''; });
+</script>
+</body>
+</html>
