@@ -8,7 +8,7 @@
    - Klik **Deploy**, izinkan akses (Advanced → Go to ... → Allow).
 4. Copy **Web app URL** (berakhiran `/exec`).
 5. Buka `form/form.js`, ganti `GANTI-URL-WEB-APP` dengan URL tadi, commit & push.
-6. Tes: isi salah satu form di web. Tab baru muncul sendiri di Sheet: `pendaftaran-sekolah` (Sekolah Partner + Kelas Industri, dibedakan kolom **Program**) dan `tutor-expert`.
+6. Tes: isi salah satu form di web. Tab baru muncul sendiri di Sheet: `Daftar Jadi Sekolah Partner`, `Buka Kelas Industri di Sekolah`, dan `Daftar Jadi Tutor Expert`.
 
 Catatan:
 - Kalau `Code.gs` diubah, deploy ulang lewat **Deploy → Manage deployments → Edit → Version: New version** supaya URL tetap sama.

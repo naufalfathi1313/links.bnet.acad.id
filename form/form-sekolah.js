@@ -5,7 +5,7 @@
    Sumber: dokumen "BNET Academy School Partnership Registration" (22 field, 6 section).
    ===================================================================== */
 window.FORM_SEKOLAH = {
-  id: "pendaftaran-sekolah",          // nama tab di Sheet
+  id: "pendaftaran-sekolah",          // cadangan; nama tab asli diatur di tiap halaman (sekolah-partner.html / kelas-industri.html)
   kolomReferral: "Referral ID",       // diisi otomatis dari link unik, mis. .../form/sekolah-partner?ref=CP-001
 
   formLabel: "BNET Academy",
