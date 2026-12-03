@@ -46,6 +46,7 @@ const DATA = {
   feedMiring: "di Instagram.",
   feedJumlah: 6,                                   // feed diisi otomatis dari feed.json
   footer: "© 2026 BNET Academy",
+  tema: "biru",                                   // pilih warna: "biru" atau "oranye"
 };
 /* ======================= SELESAI BAGIAN EDIT ======================= */
 </script>
@@ -68,17 +69,20 @@ const DATA = {
     --rasio-video: 9 / 16;   /* ganti ke 9 / 16 kalau video portrait penuh, 16 / 9 kalau landscape */
     --ease: cubic-bezier(.22, 1, .36, 1);
   }
+  /* Tema warna (dipilih lewat DATA.tema) */
+  :root, [data-tema="biru"] { --latar: var(--navy); --label: var(--kuning); --utama-bg: var(--kuning); --utama-teks: var(--navy); }
+  [data-tema="oranye"] { --latar: #D63E0F; --label: #FFFFFF; --utama-bg: var(--navy); --utama-teks: #FFFFFF; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Jakarta", system-ui, sans-serif; background: var(--navy); color: var(--tinta); line-height: 1.55; }
+  body { font-family: "Jakarta", system-ui, sans-serif; background: var(--latar); color: var(--tinta); line-height: 1.55; }
   .wrap { max-width: 480px; margin: 0 auto; }
 
   /* ---------- Atas: video + judul (gaya hero website) ---------- */
-  .hero { position: relative; background: var(--navy); color: #fff; }
+  .hero { position: relative; background: var(--latar); color: #fff; }
   .video { position: relative; aspect-ratio: var(--rasio-video); overflow: hidden; }
   .video video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .video::after {   /* gradasi gelap supaya teks terbaca */
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(8,22,44,.55) 0%, rgba(8,22,44,0) 18%);
+    background: linear-gradient(to bottom, rgba(8,22,44,.55) 0%, rgba(8,22,44,0) 18%, rgba(8,22,44,0) 82%, var(--latar) 100%);
   }
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bar img { width: 110px; height: auto; display: block; }
@@ -87,7 +91,7 @@ const DATA = {
     padding: 10px 16px; border-radius: 999px; cursor: pointer;
   }
   .teks { position: relative; z-index: 2; padding: 24px 16px 8px; }
-  .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
+  .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
   h1 { font-family: "Fraunces", Georgia, serif; font-weight: 360; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
   h1 em { display: block; font-style: italic; color: var(--kuning); padding-left: 36px; }
   .sub { margin-top: 14px; font-size: 16px; color: rgba(255,255,255,.85); }
@@ -100,9 +104,9 @@ const DATA = {
     border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
     transition: transform var(--dur, .4s) var(--ease), background .25s;
   }
-  .btn.utama { background: var(--kuning); color: var(--navy); border-color: var(--kuning); }
+  .btn.utama { background: var(--utama-bg); color: var(--utama-teks); border-color: var(--utama-bg); }
   .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); }
-  .btn.utama:hover { background: #FFE033; }
+  .btn.utama:hover { filter: brightness(1.08); background: var(--utama-bg); }
   .btn:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
   .btn svg.ikon { flex: none; width: 22px; height: 22px; }
   .btn span { flex: 1; }
@@ -176,6 +180,8 @@ const IKON = {
 };
 const PANAH = '<b class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>';
 const $ = id => document.getElementById(id);
+
+document.documentElement.dataset.tema = DATA.tema;
 
 // Isi teks
 for (const k of ['label', 'judul', 'judulMiring', 'tagline', 'feedJudul', 'feedMiring', 'footer']) $(k).textContent = DATA[k];
