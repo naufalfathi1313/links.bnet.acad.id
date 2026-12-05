@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-03T13:26:37.850Z",
+  "updated": "2026-12-05T05:24:23.116Z",
   "items": [
+    {
+      "id": "18133570564865119",
+      "type": "CAROUSEL_ALBUM",
+      "caption": "110 Guru SMK dari 18 Provinsi Naik Level, Nilai Rata-rata Melonjak 20 Poin! 🚀",
+      "image": "ig/18133570564865119.jpg",
+      "link": "https://www.instagram.com/p/Dgh3eOSE0c2/",
+      "date": "2026-12-04T13:58:58+0000"
+    },
     {
       "id": "18122927797788506",
       "type": "VIDEO",
@@ -56,14 +64,6 @@
       "image": "ig/18125451742941789.jpg",
       "link": "https://www.instagram.com/reel/Df2GhEGv3c5/",
       "date": "2026-11-17T14:04:54+0000"
-    },
-    {
-      "id": "18039287000851272",
-      "type": "VIDEO",
-      "caption": "Day 2 = waktunya turun tangan langsung 🔧",
-      "image": "ig/18039287000851272.jpg",
-      "link": "https://www.instagram.com/reel/DfwEJBkskSB/",
-      "date": "2026-11-15T05:58:13+0000"
     }
   ]
 }
