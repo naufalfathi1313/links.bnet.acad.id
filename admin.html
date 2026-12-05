@@ -232,7 +232,8 @@ async function muat() {
   } finally { $('muat').disabled = false; }
 }
 
-function nilai(tab, row, kolom) { const i = tab.judul.indexOf(kolom); return i < 0 ? '' : row.data[i]; }
+// Cocokkan judul kolom tanpa peduli huruf besar/kecil ("Nama Lengkap" = "Nama lengkap")
+function nilai(tab, row, kolom) { const k = String(kolom || '').toLowerCase(); const i = tab.judul.findIndex(j => String(j).toLowerCase() === k); return i < 0 ? '' : row.data[i]; }
 function pertama(tab, row, daftar) { for (const k of daftar) { const v = nilai(tab, row, k); if (v) return v; } return ''; }
 
 function gambar() {
