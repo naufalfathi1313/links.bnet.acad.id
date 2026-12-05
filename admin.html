@@ -23,21 +23,23 @@
   header { background: var(--navy); color: #fff; padding: 16px 0 64px; border-radius: 0 0 28px 28px; }
   .atas { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .atas img { width: 110px; display: block; }
-  .keluar { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
-  .label { margin-top: 28px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--kuning); }
-  h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.02em; margin-top: 8px; }
+  .keluar { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 500; font-size: 14px; cursor: pointer; }
+  .label { margin-top: 28px; font-size: 14px; font-weight: 500; color: var(--kuning); }
+  h1 { font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; margin-top: 8px; }
   .sub { color: rgba(255,255,255,.8); margin-top: 6px; }
 
   main { margin-top: -40px; padding-bottom: 48px; }
-  .kartu { background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 30px 60px -34px rgba(10,38,71,.45); }
+  .kartu { background: #fff; border-radius: 22px; padding: 20px; border: 1px solid rgba(10,38,71,.08); }
 
   /* Login */
   #login { max-width: 420px; margin: 0 auto; }
-  #login label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  #login label { display: block; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
   .input { width: 100%; font-size: 16px; background: var(--krem); border: 1.5px solid transparent; border-radius: 12px; padding: 12px 14px; }
   .input:focus { outline: none; border-color: var(--navy); background: #fff; }
-  .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 700; cursor: pointer; text-decoration: none; font-size: 15px; transition: transform .3s var(--ease), filter .2s; white-space: nowrap; }
-  .tombol:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .tombol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 500; cursor: pointer; text-decoration: none; font-size: 15px; transition: background .2s var(--ease); white-space: nowrap; }
+  .tombol .i { width: 16px; height: 16px; flex: none; }
+  .utama:hover { background: #B23409; }
+  .kedua:hover { background: #EDE8DC; }
   .tombol:disabled { opacity: .6; cursor: wait; transform: none; }
   .utama { background: var(--oranye); color: #fff; }
   .kedua { background: var(--krem); color: var(--navy); }
@@ -50,7 +52,7 @@
   .masuk #login { display: none; }
   .masuk #dasbor { display: block; }
   .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-  .tab { flex: none; border: 0; background: var(--krem); color: var(--navy); border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; font-size: 14px; }
+  .tab { flex: none; border: 0; background: var(--krem); color: var(--navy); border-radius: 999px; padding: 10px 16px; font-weight: 500; cursor: pointer; font-size: 14px; }
   .tab b { display: inline-block; min-width: 22px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff; font-size: 12px; }
   .tab[aria-selected=true] { background: var(--navy); color: #fff; }
   .tab[aria-selected=true] b { background: var(--kuning); color: var(--navy); }
@@ -67,11 +69,11 @@
 
   .daftar { margin-top: 14px; display: grid; gap: 8px; }
   .lead { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; border: 1px solid var(--garis); background: #fff; border-radius: 16px; padding: 14px 16px; cursor: pointer; transition: border-color .2s, transform .3s var(--ease); }
-  .lead:hover { border-color: var(--navy); transform: translateY(-1px); }
-  .lead .nama { font-weight: 700; color: var(--navy); font-size: 16px; overflow-wrap: anywhere; }
+  .lead:hover { border-color: var(--navy); }
+  .lead .nama { font-weight: 600; color: var(--navy); font-size: 16px; overflow-wrap: anywhere; }
   .lead .info { grid-column: 1; color: var(--abu); font-size: 13px; overflow-wrap: anywhere; }
   .lead .badge { grid-row: 1 / span 2; grid-column: 2; }
-  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #E4EBF7; color: var(--navy); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: #E4EBF7; color: var(--navy); }
   /* Warna status hanya dari palet BNET Academy */
   .badge.s-Baru { background: var(--kuning); color: var(--navy); }
   .badge.s-Dihubungi { background: #E4EBF7; color: var(--navy); }
@@ -92,26 +94,26 @@
   .d-isi { padding: 18px 20px 20px; }
   .kontak { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .kelola { background: var(--krem); border-radius: 16px; padding: 14px; display: grid; gap: 10px; margin-bottom: 18px; }
-  .kelola label { font-weight: 700; color: var(--navy); font-size: 14px; }
+  .kelola label { font-weight: 600; color: var(--navy); font-size: 14px; }
   .kelola .input { background: #fff; }
   .kelola textarea { min-height: 80px; resize: vertical; }
   .kelola .baris-tombol { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
   dl { display: grid; gap: 12px; }
-  dt { font-size: 12px; font-weight: 700; color: var(--abu); text-transform: uppercase; letter-spacing: .04em; }
+  dt { font-size: 13px; font-weight: 500; color: var(--abu); }
   dd { overflow-wrap: anywhere; white-space: pre-wrap; }
   dd a { color: var(--navy); font-weight: 500; }
 
-  .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; transition: .35s var(--ease); pointer-events: none; z-index: 10; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 500; font-size: 14px; transition: opacity .3s var(--ease), transform .3s var(--ease); pointer-events: none; z-index: 10; }
   .toast.tampil { transform: translate(-50%, 0); opacity: 1; }
 
   /* Tabel (desktop) */
   .tabel { display: none; width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
-  .tabel th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--abu); font-weight: 700; padding: 10px 12px; border-bottom: 1.5px solid var(--garis); }
+  .tabel th { text-align: left; font-size: 13px; color: var(--abu); font-weight: 500; padding: 10px 12px; border-bottom: 1.5px solid var(--garis); }
   .tabel td { padding: 12px; border-bottom: 1px solid var(--garis); vertical-align: middle; overflow-wrap: anywhere; }
   .tabel tbody tr { cursor: pointer; transition: background .15s; }
   .tabel tbody tr:hover { background: var(--krem); }
   .tabel tbody tr.dipilih { background: #E4EBF7; }
-  .tabel td.nama { font-weight: 700; color: var(--navy); }
+  .tabel td.nama { font-weight: 600; color: var(--navy); }
   .tabel td.waktu { color: var(--abu); white-space: nowrap; }
 
   /* HP: kartu + detail muncul dari bawah */
@@ -163,9 +165,9 @@
     <div class="ringkas" id="ringkas"></div>
     <div class="alat">
       <input class="input" id="cari" type="search" placeholder="Cari nama, sekolah, kota, nomor…">
-      <button class="tombol kedua" id="muat">↻ Muat ulang</button>
-      <button class="tombol kedua" id="unduh">⬇ Unduh CSV</button>
-      <a class="tombol kedua" id="buka-sheet" target="_blank" rel="noopener">Buka Sheet ↗</a>
+      <button class="tombol kedua" id="muat"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>Muat ulang</button>
+      <button class="tombol kedua" id="unduh"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Unduh CSV</button>
+      <a class="tombol kedua" id="buka-sheet" target="_blank" rel="noopener">Buka Sheet<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
     <div class="daftar" id="daftar"></div>
     <table class="tabel" id="tabel"></table>
@@ -289,7 +291,7 @@ async function simpan() {
     ['Status', 'Catatan Admin'].forEach(k => { if (!t.judul.includes(k)) { t.judul.push(k); t.baris.forEach(x => x.data.push('')); } });
     r.data[t.judul.indexOf('Status')] = $('d-status').value;
     r.data[t.judul.indexOf('Catatan Admin')] = $('d-catatan').value;
-    $('detail').close(); gambar(); toast('Tersimpan ✓');
+    $('detail').close(); gambar(); toast('Tersimpan');
   } catch (e) { alert(e.message); }
   finally { btn.disabled = false; btn.textContent = 'Simpan'; }
 }
@@ -329,7 +331,7 @@ $('daftar').onclick = e => { const b = e.target.closest('.lead'); if (b) bukaDet
 $('tabel').onclick = e => { const b = e.target.closest('tr[data-b]'); if (b) bukaDetail(+b.dataset.b); };
 $('detail').addEventListener('close', () => { AKTIF = null; document.querySelectorAll('.tabel tr.dipilih').forEach(x => x.classList.remove('dipilih')); });
 $('cari').oninput = gambar;
-$('muat').onclick = () => muat().then(() => toast('Data terbaru ✓')).catch(e => alert(e.message));
+$('muat').onclick = () => muat().then(() => toast('Data sudah terbaru')).catch(e => alert(e.message));
 $('unduh').onclick = unduh;
 $('tutup').onclick = () => $('detail').close();
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });

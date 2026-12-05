@@ -63,8 +63,8 @@ const DATA = {
   :root {
     --navy: #0A2647;
     --kuning: #FDD700;
-    --oranye: #F08A1C;
-    --oranye-teks: #B45309;
+    --oranye: #CB3C10;   /* satu aksen oranye untuk semua halaman */
+    --oranye-teks: #CB3C10;
     --krem: #F7F4EC;
     --tinta: #0B1220;
     --abu: #5B6474;
@@ -89,12 +89,15 @@ const DATA = {
   .bar { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
   .bar img { width: 110px; height: auto; display: block; }
   .suara {
-    border: 0; background: #CB3C10; color: #FFFFFF; font: 700 13px "Uncut Sans", sans-serif;
-    padding: 10px 16px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,38,71,.55); color: #FFFFFF; font: 500 13px "Uncut Sans", sans-serif;
+    padding: 8px 14px 8px 12px; border-radius: 999px; cursor: pointer; transition: background .2s var(--ease);
+  }
+  .suara:hover { background: rgba(10,38,71,.8); }
+  .suara .i { width: 16px; height: 16px;
   }
   .teks { position: relative; z-index: 2; padding: 24px 16px 8px; }
-  .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--label); }
-  h1 { font-weight: 700; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
+  .label { font-size: 14px; font-weight: 500; color: var(--label); }
+  h1 { font-weight: 600; font-size: 46px; line-height: 1.02; letter-spacing: -.02em; margin-top: 10px; }
   h1 em { display: block; font-style: normal; color: var(--kuning); padding-left: 36px; }
   .sub { margin-top: 14px; font-size: 16px; color: rgba(255,255,255,.85); }
 
@@ -102,15 +105,20 @@ const DATA = {
   .links { display: grid; gap: 10px; padding: 22px 16px 36px; }
   .btn {
     display: flex; align-items: center; gap: 12px; text-decoration: none;
-    font-size: 16px; font-weight: 700; color: #fff; min-height: 58px; padding: 8px 8px 8px 20px;
+    position: relative; font-size: 16px; font-weight: 500; color: #fff; min-height: 58px; padding: 8px 8px 8px 20px;
     border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08);
-    transition: transform var(--dur, .4s) var(--ease), background .25s;
+    transition: background .2s var(--ease), border-color .2s var(--ease);
+  }
+  /* Ciri khas: jalur kabel tipis yang menyambung ikon antar tombol, seperti port di patch panel */
+  .btn + .btn::before {
+    content: ""; position: absolute; left: 30px; top: -11px; width: 1.5px; height: 10px;
+    background: rgba(255,255,255,.35); pointer-events: none;
   }
   .btn.utama { background: var(--utama-bg); color: var(--utama-teks); border-color: var(--utama-bg); }
-  .btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); }
-  .btn.utama:hover { filter: brightness(1.08); background: var(--utama-bg); }
+  .btn:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.55); }
+  .btn.utama:hover { background: #B23409; border-color: #B23409; }
   .btn:focus-visible { outline: 3px solid var(--kuning); outline-offset: 3px; }
-  .btn svg.ikon { flex: none; width: 22px; height: 22px; }
+  .btn svg.ikon { flex: none; width: 20px; height: 20px; }
   .btn span { flex: 1; }
   .panah {
     flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
@@ -121,28 +129,30 @@ const DATA = {
 
   /* ---------- Feed IG (bagian krem) ---------- */
   .feed { background: var(--krem); border-radius: 28px 28px 0 0; padding: 36px 16px 28px; }
-  .feed h2 { font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -.01em; }
+  .feed h2 { font-weight: 600; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -.01em; }
   .feed h2 em { font-style: normal; color: var(--oranye-teks); }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
   .post {
     position: relative; display: block; text-decoration: none; color: var(--navy); background: #fff;
-    border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(10,38,71,.45);
-    transition: transform .4s var(--ease);
+    border-radius: 16px; overflow: hidden; border: 1px solid rgba(10,38,71,.08);
+    transition: border-color .2s var(--ease);
   }
-  .post:hover { transform: translateY(-3px); }
+  .post:hover { border-color: rgba(10,38,71,.3); }
   .post:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
   .post img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
-  .post p { font-size: 13px; font-weight: 600; margin: 10px 12px 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post p { font-size: 13px; font-weight: 500; margin: 10px 12px 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .post .tipe {
     position: absolute; top: 8px; right: 8px; background: var(--kuning); color: var(--navy);
-    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 999px;
   }
   .lihat {
     display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 20px; text-decoration: none;
-    background: var(--oranye); color: var(--navy); font-weight: 700; padding: 14px; border-radius: 12px;
+    background: var(--oranye); color: #fff; font-weight: 500; padding: 14px; border-radius: 999px; transition: background .2s var(--ease);
+  }
+  .lihat:hover { background: #B23409;
   }
   footer { text-align: center; font-size: 13px; color: var(--abu); padding-top: 24px; }
-  @media (prefers-reduced-motion: reduce) { .btn, .post { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .btn, .post, .lihat, .suara { transition: none; } }
 
   /* ---------- Desktop: 1 layar, video portrait kiri + judul & link kanan ---------- */
   @media (min-width: 900px) {
@@ -168,7 +178,7 @@ const DATA = {
   <section class="hero">
     <div class="bar">
       <img src="logo-bnet-academy-light.png" alt="BNET Academy" width="360" height="132">
-      <button class="suara" id="suara" type="button" aria-pressed="false">🔇 Suara</button>
+      <button class="suara" id="suara" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>Suara</button>
     </div>
     <div class="video"><video id="video" autoplay muted loop playsinline preload="metadata"></video></div>
     <div class="teks">
@@ -200,6 +210,8 @@ const IKON = {
 };
 const PANAH = '<b class="panah" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></b>';
 const $ = id => document.getElementById(id);
+const SPK_OFF = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const SPK_ON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 
 document.documentElement.dataset.tema = DATA.tema;
 
@@ -213,7 +225,7 @@ video.poster = DATA.video.poster;
 $('suara').onclick = () => {
   video.muted = !video.muted;
   if (!video.muted) video.play();
-  $('suara').textContent = video.muted ? '🔇 Suara' : '🔊 Suara';
+  $('suara').innerHTML = (video.muted ? SPK_OFF : SPK_ON) + 'Suara';
   $('suara').setAttribute('aria-pressed', String(!video.muted));
 };
 
