@@ -42,8 +42,23 @@ function doPost(e) {
 /* ---------- Notifikasi email ---------- */
 function kirimNotif(namaTab, data, urlSheet) {
   try {   // gagal kirim email tidak boleh menggagalkan simpan data
-    const isi = Object.keys(data).map(k => k + ': ' + data[k]).join('\n');
-    MailApp.sendEmail(EMAIL_NOTIF, 'Pendaftar baru: ' + namaTab, isi + '\n\nLihat semua data: ' + urlSheet);
+    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+    const baris = Object.keys(data).filter(k => String(data[k]).trim()).map(k =>
+      '<tr><td style="padding:10px 0;border-bottom:1px solid #E8E2D4;color:#5A6478;font-size:13px;width:38%;vertical-align:top">' + esc(k) +
+      '</td><td style="padding:10px 0 10px 12px;border-bottom:1px solid #E8E2D4;color:#0A2647;font-size:14px;font-weight:600;vertical-align:top">' + esc(data[k]) + '</td></tr>').join('');
+    const waktu = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'dd MMM yyyy, HH:mm') + ' WIB';
+    const html =
+      '<div style="background:#F7F4EC;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">' +
+      '<table role="presentation" width="100%" style="max-width:560px;margin:0 auto;background:#FFFFFF;border:1px solid #E8E2D4;border-radius:12px;border-collapse:separate;overflow:hidden">' +
+      '<tr><td style="background:#0A2647;padding:22px 24px">' +
+        '<div style="color:#FDD700;font-size:13px;font-weight:600">BNET Academy · Pendaftar baru</div>' +
+        '<div style="color:#FFFFFF;font-size:20px;font-weight:700;margin-top:6px">' + esc(namaTab) + '</div>' +
+        '<div style="color:#C9D2E3;font-size:12px;margin-top:6px">' + waktu + '</div></td></tr>' +
+      '<tr><td style="padding:8px 24px 4px"><table role="presentation" width="100%" style="border-collapse:collapse">' + baris + '</table></td></tr>' +
+      '<tr><td style="padding:20px 24px 26px"><a href="' + urlSheet + '" style="display:inline-block;background:#CB3C10;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px">Buka Google Sheet</a></td></tr>' +
+      '</table><div style="text-align:center;color:#8A8F9C;font-size:11px;margin-top:14px">Email otomatis dari links BNET Academy</div></div>';
+    const teks = Object.keys(data).map(k => k + ': ' + data[k]).join('\n') + '\n\nLihat semua data: ' + urlSheet;
+    MailApp.sendEmail({ to: EMAIL_NOTIF, subject: 'Pendaftar baru: ' + namaTab, body: teks, htmlBody: html });
   } catch (err) { console.error('Notif gagal: ' + err); }
 }
 
