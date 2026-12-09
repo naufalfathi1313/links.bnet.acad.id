@@ -21,3 +21,4 @@
 Catatan:
 - Kalau `Code.gs` diubah, deploy ulang lewat **Deploy → Manage deployments → Edit → Version: New version** supaya URL tetap sama.
 - Mengubah pertanyaan cukup di bagian `window.FORM` tiap halaman `form/*.html`. Label baru otomatis jadi kolom baru.
+- Notifikasi email: penerima diatur di baris `EMAIL_NOTIF` paling atas `Code.gs`. Setelah tempel & deploy versi baru, Google minta izin **"Send email as you"**, klik Izinkan. Email dikirim dari akun Google pemilik script (batas akun Gmail biasa ±100 email/hari).

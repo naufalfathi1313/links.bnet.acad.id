@@ -7,6 +7,7 @@
 const KOLOM_STATUS = 'Status';
 const KOLOM_CATATAN = 'Catatan Admin';
 const DAFTAR_STATUS = ['Baru', 'Dihubungi', 'Follow-up', 'Deal', 'Tidak lanjut'];
+const EMAIL_NOTIF = 'fatir.acad@bnet.id, zulfah@bnet.id';   // penerima notifikasi tiap ada pendaftar baru (pisahkan dengan koma)
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -29,12 +30,21 @@ function doPost(e) {
 
     const baris = judul.map(k => k === 'Waktu' ? new Date() : k === KOLOM_STATUS ? 'Baru' : (data[k] !== undefined ? String(data[k]).slice(0, 5000) : ''));
     sheet.appendRow(baris);
+    kirimNotif(namaTab, data, ss.getUrl());
     return balas({ ok: true });
   } catch (err) {
     return balas({ ok: false, error: String(err) });
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Notifikasi email ---------- */
+function kirimNotif(namaTab, data, urlSheet) {
+  try {   // gagal kirim email tidak boleh menggagalkan simpan data
+    const isi = Object.keys(data).map(k => k + ': ' + data[k]).join('\n');
+    MailApp.sendEmail(EMAIL_NOTIF, 'Pendaftar baru: ' + namaTab, isi + '\n\nLihat semua data: ' + urlSheet);
+  } catch (err) { console.error('Notif gagal: ' + err); }
 }
 
 /* ---------- Halaman admin ---------- */
