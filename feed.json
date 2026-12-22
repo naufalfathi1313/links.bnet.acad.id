@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-22T02:30:22.796Z",
+  "updated": "2026-12-22T09:43:24.138Z",
   "items": [
+    {
+      "id": "18119312585464409",
+      "type": "CAROUSEL_ALBUM",
+      "caption": "Seberapa siap siswa di jurusan Kamu menghadapi dunia industri? 🤔",
+      "image": "ig/18119312585464409.jpg",
+      "link": "https://www.instagram.com/p/DhPB7cBJC22/",
+      "date": "2026-12-22T02:56:10+0000"
+    },
     {
       "id": "18082506560571765",
       "type": "VIDEO",
@@ -56,14 +64,6 @@
       "image": "ig/18093417461246736.jpg",
       "link": "https://www.instagram.com/p/Df_ZbmLjyoy/",
       "date": "2026-11-21T04:42:17+0000"
-    },
-    {
-      "id": "17872123524661490",
-      "type": "VIDEO",
-      "caption": "REAL TALK: gimana sih rasanya ikut Offline Class Fiber Optik KMSDM 2026? 👀",
-      "image": "ig/17872123524661490.jpg",
-      "link": "https://www.instagram.com/reel/Df84xR5PxxP/",
-      "date": "2026-11-20T05:19:28+0000"
     }
   ]
 }
