@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-25T09:42:44.861Z",
+  "updated": "2026-12-25T18:08:05.023Z",
   "items": [
+    {
+      "id": "17946518946127437",
+      "type": "CAROUSEL_ALBUM",
+      "caption": "Satu semester kelar, sertifikat kamu udah nungguin di LMS 🥳",
+      "image": "ig/17946518946127437.jpg",
+      "link": "https://www.instagram.com/p/DhX1ooaD9rS/",
+      "date": "2026-12-25T13:01:54+0000"
+    },
     {
       "id": "18120411272590279",
       "type": "IMAGE",
@@ -56,14 +64,6 @@
       "image": "ig/18511686520102704.jpg",
       "link": "https://www.instagram.com/reel/DgFd09yPViK/",
       "date": "2026-11-23T13:19:03+0000"
-    },
-    {
-      "id": "18215082349369024",
-      "type": "VIDEO",
-      "caption": "Balik lagi sama tebak-tebakan random part 5! 🎉",
-      "image": "ig/18215082349369024.jpg",
-      "link": "https://www.instagram.com/reel/Df_8dBfPqjr/",
-      "date": "2026-11-21T09:49:12+0000"
     }
   ]
 }
