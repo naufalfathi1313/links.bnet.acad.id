@@ -1,6 +1,14 @@
 {
-  "updated": "2026-12-25T00:59:02.224Z",
+  "updated": "2026-12-25T09:42:44.861Z",
   "items": [
+    {
+      "id": "18120411272590279",
+      "type": "IMAGE",
+      "caption": "Ada banyak kabel yang menghubungkan rumah-rumah. Tapi yang paling kuat tetap ikatan sama orang tersayang 🤍🎄",
+      "image": "ig/18120411272590279.jpg",
+      "link": "https://www.instagram.com/p/DhXJXfsPMIC/",
+      "date": "2026-12-25T06:35:30+0000"
+    },
     {
       "id": "18119312585464409",
       "type": "CAROUSEL_ALBUM",
@@ -56,14 +64,6 @@
       "image": "ig/18215082349369024.jpg",
       "link": "https://www.instagram.com/reel/Df_8dBfPqjr/",
       "date": "2026-11-21T09:49:12+0000"
-    },
-    {
-      "id": "18093417461246736",
-      "type": "CAROUSEL_ALBUM",
-      "caption": "Tiga hari belajar, ketemu teman baru, dan pulang dengan segudang cerita! 🔥",
-      "image": "ig/18093417461246736.jpg",
-      "link": "https://www.instagram.com/p/Df_ZbmLjyoy/",
-      "date": "2026-11-21T04:42:17+0000"
     }
   ]
 }
